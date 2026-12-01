@@ -11,8 +11,9 @@ verifyDepsBeforeRun: error
 
 # Reviewed release audit fixes; preserve the direct stack while patching transitive tools.
 overrides:
+  cross-spawn@>=7.0.0 <7.1.0: 7.1.0
   effect@<3.22.1: 3.22.1
-  glob@>=9.0.0 <14.0.2: 14.0.2
+  glob@>=9.0.0 <14.0.6: 14.0.6
   minimatch@>=7.0.0 <11.0.1: 11.0.1
 
 # Native prebuilt binaries are supplied by platform packages. No dependency lifecycle scripts.
