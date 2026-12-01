@@ -13,7 +13,9 @@ import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { fileURLToPath } from "node:url";
 import { readFileSync } from "node:fs";
-import { writeFile, unlink } from "node:fs/promises";
+import { mkdtemp, rm, rmdir, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { patientSpecs, PATIENT_SEED } from "../database/demo-patients.js";
 import { TokenVerifier, AccessToken } from "livekit-server-sdk";
 import { createHash } from "node:crypto";
@@ -1639,9 +1641,11 @@ test("actual voice-to-database patient workflows preserve confirmation, relation
     (p) => p.patient_id === "DEMO-P1001",
   );
   expect(patient).toBeDefined();
-  const fixture = new URL(`../../../../tmp/patient-voice-${randomUUID()}.json`, import.meta.url);
-  await writeFile(fixture, JSON.stringify(patient), { flag: "wx" });
+  // Fresh checkouts have no ignored repo tmp/ directory. Own an isolated fixture directory.
+  const fixtureDirectory = await mkdtemp(join(tmpdir(), "caregate-patient-voice-"));
+  const fixture = join(fixtureDirectory, "patient.json");
   try {
+    await writeFile(fixture, JSON.stringify(patient), { flag: "wx" });
     const { stdout } = await promisify(execFile)(
       "uv",
       [
@@ -1655,7 +1659,7 @@ test("actual voice-to-database patient workflows preserve confirmation, relation
         "--api-origin",
         base,
         "--patient-file",
-        fileURLToPath(fixture),
+        fixture,
       ],
       { cwd: repo, env: process.env, timeout: 90000 },
     );
@@ -1691,7 +1695,8 @@ test("actual voice-to-database patient workflows preserve confirmation, relation
           ).toBe(0);
       }
   } finally {
-    await unlink(fixture);
+    await rm(fixture, { force: true });
+    await rmdir(fixtureDirectory);
   }
 }, 100000);
 
