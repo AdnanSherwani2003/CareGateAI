@@ -1,0 +1,66 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "call_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "title": "Call Id",
+      "type": "string"
+    },
+    "escalation_locked": {
+      "title": "Escalation Locked",
+      "type": "boolean"
+    },
+    "generation_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "title": "Generation Id",
+      "type": "string"
+    },
+    "recovery_consent": {
+      "title": "Recovery Consent",
+      "type": "boolean"
+    },
+    "request_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "title": "Request Id",
+      "type": "string"
+    },
+    "request_status": {
+      "const": "CONFIRMED",
+      "title": "Request Status",
+      "type": "string"
+    },
+    "revision": {
+      "maximum": 2147483646,
+      "minimum": 0,
+      "title": "Revision",
+      "type": "integer"
+    },
+    "status": {
+      "enum": [
+        "ACTIVE",
+        "DROPPED",
+        "ENDED"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "surgery_id": {
+      "pattern": "^clinic_[0-9]{3}$",
+      "title": "Surgery Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "call_id",
+    "surgery_id",
+    "revision",
+    "generation_id",
+    "status",
+    "escalation_locked",
+    "recovery_consent",
+    "request_id",
+    "request_status"
+  ],
+  "title": "ConfirmAck",
+  "type": "object"
+}

@@ -1,0 +1,124 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "candidate_count": {
+      "maximum": 3,
+      "minimum": 0,
+      "title": "Candidate Count",
+      "type": "integer"
+    },
+    "elapsed_ms": {
+      "minimum": 0,
+      "title": "Elapsed Ms",
+      "type": "number"
+    },
+    "embedding_model": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Embedding Model"
+    },
+    "index_version": {
+      "const": "bm25-0.4.0",
+      "title": "Index Version",
+      "type": "string"
+    },
+    "outcome": {
+      "enum": [
+        "ANSWER",
+        "DISABLED",
+        "UNAVAILABLE",
+        "NO_SUPPORT",
+        "CONFLICT",
+        "INVALID_EVIDENCE"
+      ],
+      "title": "Outcome",
+      "type": "string"
+    },
+    "query_coverage": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Query Coverage",
+      "type": "number"
+    },
+    "ranking": {
+      "default": "bm25",
+      "enum": [
+        "bm25",
+        "hybrid-rrf"
+      ],
+      "title": "Ranking",
+      "type": "string"
+    },
+    "rrf_score": {
+      "anyOf": [
+        {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Rrf Score"
+    },
+    "semantic_score": {
+      "anyOf": [
+        {
+          "maximum": 1,
+          "minimum": -1,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Semantic Score"
+    },
+    "snapshot_id": {
+      "anyOf": [
+        {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Snapshot Id"
+    },
+    "top_score": {
+      "minimum": 0,
+      "title": "Top Score",
+      "type": "number"
+    },
+    "version": {
+      "const": "0.4.0",
+      "title": "Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "version",
+    "index_version",
+    "snapshot_id",
+    "outcome",
+    "candidate_count",
+    "top_score",
+    "query_coverage",
+    "elapsed_ms"
+  ],
+  "title": "RetrievalTrace",
+  "type": "object"
+}

@@ -1,0 +1,313 @@
+generator client {
+  provider = "prisma-client"
+  output = "../src/generated/prisma"
+  moduleFormat = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum StaffRole {
+  RECEPTIONIST
+  PRACTICE_ADMIN
+}
+
+enum CallStatus {
+  ACTIVE
+  DROPPED
+  ENDED
+}
+
+enum IntakeStatus {
+  DRAFT
+  CONFIRMED
+  SUBMITTED
+  REVIEWED
+}
+
+model Surgery {
+  id String @id @db.VarChar(10)
+  slug String @unique @db.VarChar(80)
+  name String @db.VarChar(160)
+  memberships Membership[]
+  workers WorkerCredential[]
+  calls Call[]
+  evaluations EvaluationRun[]
+  patients DemoPatient[]
+  createdAt DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  @@map("surgeries")
+}
+
+model StaffUser {
+  id String @id @db.Char(36)
+  email String @unique @db.VarChar(190)
+  passwordHash String @map("password_hash") @db.VarChar(256)
+  active Boolean @default(true)
+  memberships Membership[]
+  sessions StaffSession[]
+  createdAt DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  @@map("staff_users")
+}
+
+model Membership {
+  userId String @map("user_id") @db.Char(36)
+  surgeryId String @map("surgery_id") @db.VarChar(10)
+  role StaffRole
+  user StaffUser @relation(fields: [userId], references: [id], onDelete: Restrict)
+  surgery Surgery @relation(fields: [surgeryId], references: [id], onDelete: Restrict)
+  @@id([userId, surgeryId])
+  @@map("memberships")
+}
+
+model StaffSession {
+  tokenHash String @id @map("token_hash") @db.Char(64)
+  csrfHash String @map("csrf_hash") @db.Char(64)
+  userId String @map("user_id") @db.Char(36)
+  user StaffUser @relation(fields: [userId], references: [id], onDelete: Restrict)
+  expiresAt DateTime @map("expires_at") @db.DateTime(3)
+  createdAt DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  @@index([expiresAt])
+  @@map("staff_sessions")
+}
+
+model WorkerCredential {
+  id String @id @db.Char(36)
+  tokenHash String @unique @map("token_hash") @db.Char(64)
+  surgeryId String @map("surgery_id") @db.VarChar(10)
+  surgery Surgery @relation(fields: [surgeryId], references: [id], onDelete: Restrict)
+  active Boolean @default(true)
+  expiresAt DateTime @map("expires_at") @db.DateTime(3)
+  createdAt DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  @@map("worker_credentials")
+}
+
+model Call {
+  id String @id @db.Char(36)
+  surgeryId String @map("surgery_id") @db.VarChar(10)
+  surgery Surgery @relation(fields: [surgeryId], references: [id], onDelete: Restrict)
+  generationId String @map("generation_id") @db.Char(36)
+  revision Int @default(0)
+  status CallStatus @default(ACTIVE)
+  escalationLocked Boolean @default(false) @map("escalation_locked")
+  recoveryConsent Boolean @default(false) @map("recovery_consent")
+  dialogueState Json? @map("dialogue_state")
+  requests IntakeRequest[]
+  events AuditEvent[]
+  turns ConversationTurn[]
+  voiceSession VoiceSession?
+  recovery RecoveryMessage?
+  createdAt DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.DateTime(3)
+  @@unique([surgeryId, id])
+  @@index([surgeryId, createdAt, id])
+  @@map("calls")
+}
+
+model VoiceSession {
+  id String @id @db.Char(36)
+  surgeryId String @map("surgery_id") @db.VarChar(10)
+  callId String @unique @map("call_id") @db.Char(36)
+  call Call @relation(fields: [surgeryId, callId], references: [surgeryId, id], onDelete: Restrict)
+  proofHash String @map("proof_hash") @db.Char(64)
+  limits Json
+  expiresAt DateTime @map("expires_at") @db.DateTime(3)
+  endedReason String? @map("ended_reason") @db.VarChar(32)
+  workerJobId String? @map("worker_job_id") @db.VarChar(100)
+  consentVersion String? @map("consent_version") @db.VarChar(60)
+  disconnectedAt DateTime? @map("disconnected_at") @db.DateTime(3)
+  createdAt DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  @@unique([surgeryId, callId])
+  @@index([expiresAt])
+  @@map("voice_sessions")
+}
+
+model IntakeRequest {
+  id String @id @db.Char(36)
+  surgeryId String @map("surgery_id") @db.VarChar(10)
+  callId String @map("call_id") @db.Char(36)
+  call Call @relation(fields: [surgeryId, callId], references: [surgeryId, id], onDelete: Restrict)
+  intent String @db.VarChar(32)
+  fields Json
+  status IntakeStatus @default(DRAFT)
+  confirmedAt DateTime? @map("confirmed_at") @db.DateTime(3)
+  submittedAt DateTime? @map("submitted_at") @db.DateTime(3)
+  reviewedAt DateTime? @map("reviewed_at") @db.DateTime(3)
+  createdAt DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.DateTime(3)
+  recovery RecoveryMessage[]
+  patientId String? @map("patient_id") @db.Char(36)
+  patient DemoPatient? @relation(fields: [surgeryId, patientId], references: [surgeryId, id], onDelete: Restrict)
+  appointment DemoAppointment? @relation("CreatedAppointment")
+  repeatRequest DemoRepeatRequest?
+  @@unique([surgeryId, id])
+  @@index([surgeryId, status, createdAt, id])
+  @@unique([surgeryId, patientId, id])
+  @@map("intake_requests")
+}
+
+model DemoPatient {
+  id String @id @db.Char(36)
+  surgeryId String @map("surgery_id") @db.VarChar(10)
+  surgery Surgery @relation(fields: [surgeryId], references: [id], onDelete: Restrict)
+  patientCode String @map("patient_code") @db.VarChar(32)
+  fullName String @map("full_name") @db.VarChar(80)
+  dateOfBirth DateTime @map("date_of_birth") @db.Date
+  callbackId String @map("callback_id") @db.VarChar(29)
+  medicalHistory Json @map("medical_history")
+  allergies Json
+  syntheticOnly Boolean @default(true) @map("synthetic_only")
+  seedVersion String? @map("seed_version") @db.VarChar(40)
+  createdAt DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  requests IntakeRequest[]
+  appointments DemoAppointment[]
+  prescriptions DemoPrescription[]
+  repeats DemoRepeatRequest[]
+  @@unique([surgeryId, id])
+  @@unique([surgeryId, patientCode])
+  @@index([surgeryId, fullName])
+  @@map("demo_patients")
+}
+
+model DemoAppointment {
+  id String @id @db.Char(36)
+  surgeryId String @map("surgery_id") @db.VarChar(10)
+  patientId String @map("patient_id") @db.Char(36)
+  patient DemoPatient @relation(fields: [surgeryId, patientId], references: [surgeryId, id], onDelete: Restrict)
+  requestId String? @unique @map("request_id") @db.Char(36)
+  request IntakeRequest? @relation("CreatedAppointment", fields: [surgeryId, patientId, requestId], references: [surgeryId, patientId, id], onDelete: Restrict)
+  appointmentCode String @map("appointment_code") @db.VarChar(32)
+  kind String @db.VarChar(32)
+  requestedDate DateTime @map("requested_date") @db.Date
+  requestedTime String @map("requested_time") @db.VarChar(5)
+  reason String @db.VarChar(160)
+  status String @db.VarChar(32)
+  syntheticOnly Boolean @default(true) @map("synthetic_only")
+  createdAt DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  @@unique([surgeryId, id])
+  @@unique([surgeryId, appointmentCode])
+  @@unique([surgeryId, requestId])
+  @@unique([surgeryId, patientId, requestId])
+  @@map("demo_appointments")
+}
+
+model DemoPrescription {
+  id String @id @db.Char(36)
+  surgeryId String @map("surgery_id") @db.VarChar(10)
+  patientId String @map("patient_id") @db.Char(36)
+  patient DemoPatient @relation(fields: [surgeryId, patientId], references: [surgeryId, id], onDelete: Restrict)
+  prescriptionCode String @map("prescription_code") @db.VarChar(32)
+  medicationLabel String @map("medication_label") @db.VarChar(100)
+  historicalDirections String @map("historical_directions") @db.VarChar(160)
+  recordedOn DateTime @map("recorded_on") @db.Date
+  syntheticOnly Boolean @default(true) @map("synthetic_only")
+  repeats DemoRepeatRequest[]
+  @@unique([surgeryId, patientId, id])
+  @@unique([surgeryId, prescriptionCode])
+  @@map("demo_prescriptions")
+}
+
+model DemoRepeatRequest {
+  id String @id @db.Char(36)
+  surgeryId String @map("surgery_id") @db.VarChar(10)
+  patientId String @map("patient_id") @db.Char(36)
+  patient DemoPatient @relation(fields: [surgeryId, patientId], references: [surgeryId, id], onDelete: Restrict)
+  requestId String @unique @map("request_id") @db.Char(36)
+  request IntakeRequest @relation(fields: [surgeryId, patientId, requestId], references: [surgeryId, patientId, id], onDelete: Restrict)
+  prescriptionId String @map("prescription_id") @db.Char(36)
+  prescription DemoPrescription @relation(fields: [surgeryId, patientId, prescriptionId], references: [surgeryId, patientId, id], onDelete: Restrict)
+  status String @default("AWAITING_DEMO_REVIEW") @db.VarChar(32)
+  syntheticOnly Boolean @default(true) @map("synthetic_only")
+  createdAt DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  @@map("demo_repeat_requests")
+  @@unique([surgeryId, requestId])
+  @@unique([surgeryId, patientId, requestId])
+}
+
+enum RecoveryStatus {
+  SIMULATED_SENT
+  NEEDS_REVIEW
+  OPTED_OUT
+}
+
+model RecoveryMessage {
+  id String @id @db.Char(36)
+  surgeryId String @map("surgery_id") @db.VarChar(10)
+  callId String @unique @map("call_id") @db.Char(36)
+  requestId String @map("request_id") @db.Char(36)
+  call Call @relation(fields: [surgeryId, callId], references: [surgeryId, id], onDelete: Restrict)
+  request IntakeRequest @relation(fields: [surgeryId, requestId], references: [surgeryId, id], onDelete: Restrict)
+  callbackId String @map("callback_id") @db.VarChar(29)
+  templateVersion String @map("template_version") @db.VarChar(60)
+  consentVersion String @map("consent_version") @db.VarChar(60)
+  message String @db.VarChar(500)
+  status RecoveryStatus @default(SIMULATED_SENT)
+  lastReply String? @map("last_reply") @db.VarChar(10)
+  createdAt DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.DateTime(3)
+  @@unique([surgeryId, callId])
+  @@index([surgeryId, createdAt, id])
+  @@map("recovery_messages")
+}
+
+model WebhookReceipt {
+  id String @id @db.VarChar(128)
+  payloadHash String @map("payload_hash") @db.Char(64)
+  createdAt DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  @@map("webhook_receipts")
+}
+
+model EvaluationRun {
+  id String @id @db.Char(36)
+  surgeryId String @map("surgery_id") @db.VarChar(10)
+  surgery Surgery @relation(fields: [surgeryId], references: [id], onDelete: Restrict)
+  fixtureVersion String @map("fixture_version") @db.VarChar(80)
+  runnerVersion String @map("runner_version") @db.VarChar(80)
+  modelId String @map("model_id") @db.VarChar(160)
+  samples Int
+  passed Int
+  createdAt DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  @@index([surgeryId, createdAt, id])
+  @@map("evaluation_runs")
+}
+
+model AuditEvent {
+  id String @id @db.Char(36)
+  surgeryId String @map("surgery_id") @db.VarChar(10)
+  callId String @map("call_id") @db.Char(36)
+  call Call @relation(fields: [surgeryId, callId], references: [surgeryId, id], onDelete: Restrict)
+  actorId String @map("actor_id") @db.Char(36)
+  actorType String @map("actor_type") @db.VarChar(10)
+  eventType String @map("event_type") @db.VarChar(40)
+  sequence Int
+  payload Json
+  createdAt DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  @@index([surgeryId, callId, createdAt, id])
+  @@unique([surgeryId, callId, sequence])
+  @@map("audit_events")
+}
+
+model ConversationTurn {
+  id String @id @db.Char(36)
+  surgeryId String @map("surgery_id") @db.VarChar(10)
+  callId String @map("call_id") @db.Char(36)
+  call Call @relation(fields: [surgeryId, callId], references: [surgeryId, id], onDelete: Restrict)
+  sequence Int
+  generationId String @map("generation_id") @db.Char(36)
+  transcript String @db.VarChar(2000)
+  reply Json?
+  createdAt DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  @@unique([surgeryId, callId, sequence])
+  @@map("conversation_turns")
+}
+
+model OperationReceipt {
+  surgeryId String @map("surgery_id") @db.VarChar(10)
+  key String @db.Char(36)
+  requestHash String @map("request_hash") @db.Char(64)
+  response Json
+  createdAt DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  @@id([surgeryId, key])
+  @@map("operation_receipts")
+}

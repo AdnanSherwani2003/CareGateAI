@@ -1,0 +1,20 @@
+[
+  {
+    "surgery_id": "clinic_001",
+    "slug": "maple-demo",
+    "name": "Maple Demo Practice",
+    "synthetic_only": true
+  },
+  {
+    "surgery_id": "clinic_002",
+    "slug": "willow-demo",
+    "name": "Willow Demo Practice",
+    "synthetic_only": true
+  },
+  {
+    "surgery_id": "clinic_003",
+    "slug": "cedar-demo",
+    "name": "Cedar Demo Practice",
+    "synthetic_only": true
+  }
+]

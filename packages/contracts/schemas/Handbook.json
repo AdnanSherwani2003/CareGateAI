@@ -1,0 +1,80 @@
+{
+  "$defs": {
+    "PolicySection": {
+      "additionalProperties": false,
+      "properties": {
+        "section_id": {
+          "pattern": "^[a-z][a-z0-9_-]{0,79}$",
+          "title": "Section Id",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "section_id",
+        "title",
+        "text"
+      ],
+      "title": "PolicySection",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "const": "0.1.0",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "document_id": {
+      "pattern": "^[a-z][a-z0-9_-]{0,79}$",
+      "title": "Document Id",
+      "type": "string"
+    },
+    "sections": {
+      "items": {
+        "$ref": "#/$defs/PolicySection"
+      },
+      "maxItems": 100,
+      "minItems": 1,
+      "title": "Sections",
+      "type": "array"
+    },
+    "surgery_id": {
+      "pattern": "^clinic_[0-9]{3}$",
+      "title": "Surgery Id",
+      "type": "string"
+    },
+    "synthetic_only": {
+      "const": true,
+      "title": "Synthetic Only",
+      "type": "boolean"
+    },
+    "version": {
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "title": "Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "contract_version",
+    "surgery_id",
+    "document_id",
+    "version",
+    "synthetic_only",
+    "sections"
+  ],
+  "title": "Handbook",
+  "type": "object"
+}

@@ -1,0 +1,64 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "chunk_id": {
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Chunk Id",
+      "type": "string"
+    },
+    "content_hash": {
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Content Hash",
+      "type": "string"
+    },
+    "document_id": {
+      "pattern": "^[a-z][a-z0-9_-]{0,79}$",
+      "title": "Document Id",
+      "type": "string"
+    },
+    "passage": {
+      "maxLength": 800,
+      "minLength": 1,
+      "title": "Passage",
+      "type": "string"
+    },
+    "section_id": {
+      "pattern": "^[a-z][a-z0-9_-]{0,79}$",
+      "title": "Section Id",
+      "type": "string"
+    },
+    "snapshot_id": {
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Snapshot Id",
+      "type": "string"
+    },
+    "surgery_id": {
+      "pattern": "^clinic_[0-9]{3}$",
+      "title": "Surgery Id",
+      "type": "string"
+    },
+    "version": {
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "title": "Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "surgery_id",
+    "document_id",
+    "version",
+    "section_id",
+    "snapshot_id",
+    "chunk_id",
+    "content_hash",
+    "passage"
+  ],
+  "title": "PolicyEvidence",
+  "type": "object"
+}

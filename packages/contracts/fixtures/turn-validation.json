@@ -1,0 +1,148 @@
+{
+  "valid": [
+    {
+      "contract_version": "0.1.0",
+      "call_id": "00000000-0000-0000-0000-000000000001",
+      "turn_id": "00000000-0000-0000-0000-000000000001",
+      "generation_id": "00000000-0000-0000-0000-000000000001",
+      "surgery_id": "clinic_001",
+      "sequence": 1,
+      "transcript": "What are your opening hours?"
+    }
+  ],
+  "invalid": [
+    {
+      "name": "extra field",
+      "payload": {
+        "contract_version": "0.1.0",
+        "call_id": "00000000-0000-0000-0000-000000000001",
+        "turn_id": "00000000-0000-0000-0000-000000000001",
+        "generation_id": "00000000-0000-0000-0000-000000000001",
+        "surgery_id": "clinic_001",
+        "sequence": 1,
+        "transcript": "What are your opening hours?",
+        "secret": "not-permitted"
+      }
+    },
+    {
+      "name": "string sequence",
+      "payload": {
+        "contract_version": "0.1.0",
+        "call_id": "00000000-0000-0000-0000-000000000001",
+        "turn_id": "00000000-0000-0000-0000-000000000001",
+        "generation_id": "00000000-0000-0000-0000-000000000001",
+        "surgery_id": "clinic_001",
+        "sequence": "1",
+        "transcript": "What are your opening hours?"
+      }
+    },
+    {
+      "name": "boolean sequence",
+      "payload": {
+        "contract_version": "0.1.0",
+        "call_id": "00000000-0000-0000-0000-000000000001",
+        "turn_id": "00000000-0000-0000-0000-000000000001",
+        "generation_id": "00000000-0000-0000-0000-000000000001",
+        "surgery_id": "clinic_001",
+        "sequence": true,
+        "transcript": "What are your opening hours?"
+      }
+    },
+    {
+      "name": "non-positive sequence",
+      "payload": {
+        "contract_version": "0.1.0",
+        "call_id": "00000000-0000-0000-0000-000000000001",
+        "turn_id": "00000000-0000-0000-0000-000000000001",
+        "generation_id": "00000000-0000-0000-0000-000000000001",
+        "surgery_id": "clinic_001",
+        "sequence": 0,
+        "transcript": "What are your opening hours?"
+      }
+    },
+    {
+      "name": "empty transcript",
+      "payload": {
+        "contract_version": "0.1.0",
+        "call_id": "00000000-0000-0000-0000-000000000001",
+        "turn_id": "00000000-0000-0000-0000-000000000001",
+        "generation_id": "00000000-0000-0000-0000-000000000001",
+        "surgery_id": "clinic_001",
+        "sequence": 1,
+        "transcript": ""
+      }
+    },
+    {
+      "name": "whitespace transcript",
+      "payload": {
+        "contract_version": "0.1.0",
+        "call_id": "00000000-0000-0000-0000-000000000001",
+        "turn_id": "00000000-0000-0000-0000-000000000001",
+        "generation_id": "00000000-0000-0000-0000-000000000001",
+        "surgery_id": "clinic_001",
+        "sequence": 1,
+        "transcript": " \n "
+      }
+    },
+    {
+      "name": "oversized transcript",
+      "payload": {
+        "contract_version": "0.1.0",
+        "call_id": "00000000-0000-0000-0000-000000000001",
+        "turn_id": "00000000-0000-0000-0000-000000000001",
+        "generation_id": "00000000-0000-0000-0000-000000000001",
+        "surgery_id": "clinic_001",
+        "sequence": 1,
+        "transcript": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      }
+    },
+    {
+      "name": "invalid identifier",
+      "payload": {
+        "contract_version": "0.1.0",
+        "call_id": "not-a-uuid",
+        "turn_id": "00000000-0000-0000-0000-000000000001",
+        "generation_id": "00000000-0000-0000-0000-000000000001",
+        "surgery_id": "clinic_001",
+        "sequence": 1,
+        "transcript": "What are your opening hours?"
+      }
+    },
+    {
+      "name": "invalid practice format",
+      "payload": {
+        "contract_version": "0.1.0",
+        "call_id": "00000000-0000-0000-0000-000000000001",
+        "turn_id": "00000000-0000-0000-0000-000000000001",
+        "generation_id": "00000000-0000-0000-0000-000000000001",
+        "surgery_id": "another-tenant",
+        "sequence": 1,
+        "transcript": "What are your opening hours?"
+      }
+    },
+    {
+      "name": "unsupported version",
+      "payload": {
+        "contract_version": "9.0.0",
+        "call_id": "00000000-0000-0000-0000-000000000001",
+        "turn_id": "00000000-0000-0000-0000-000000000001",
+        "generation_id": "00000000-0000-0000-0000-000000000001",
+        "surgery_id": "clinic_001",
+        "sequence": 1,
+        "transcript": "What are your opening hours?"
+      }
+    },
+    {
+      "name": "null transcript",
+      "payload": {
+        "contract_version": "0.1.0",
+        "call_id": "00000000-0000-0000-0000-000000000001",
+        "turn_id": "00000000-0000-0000-0000-000000000001",
+        "generation_id": "00000000-0000-0000-0000-000000000001",
+        "surgery_id": "clinic_001",
+        "sequence": 1,
+        "transcript": null
+      }
+    }
+  ]
+}

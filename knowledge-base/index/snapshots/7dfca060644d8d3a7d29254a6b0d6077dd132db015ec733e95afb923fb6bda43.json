@@ -1,0 +1,53 @@
+{
+  "schema_version": "0.4.0",
+  "index_version": "bm25-0.4.0",
+  "surgery_id": "clinic_003",
+  "snapshot_id": "7dfca060644d8d3a7d29254a6b0d6077dd132db015ec733e95afb923fb6bda43",
+  "chunks": [
+    {
+      "chunk_id": "1cd7107bdf7ddfe0cc201636f8574dcfd96fe2158dac682bc5ec4d7c29aa0c95",
+      "document_id": "cedar-demo-handbook",
+      "version": "0.1.0",
+      "section_id": "cancellations",
+      "title": "Cancellation procedure",
+      "text": "Cancellation requests are recorded for staff review. This demo cannot cancel an actual appointment.",
+      "content_hash": "2b0630b1b988989a795445d7d0acce17ffa110b0f298e1696f8e1993a4b8a84e"
+    },
+    {
+      "chunk_id": "7e7aa6d938ee5723a841579f20ba705b08f3cdc97b74dc89f463ec916d42148f",
+      "document_id": "cedar-demo-handbook",
+      "version": "0.1.0",
+      "section_id": "blood-tests",
+      "title": "Blood test requests",
+      "text": "Blood test requests are recorded for staff review. This demo does not determine clinical eligibility.",
+      "content_hash": "871e85a210b324dc2ceeb1b84e2bedda2f9dcd07358a9cbf00f98d5fddaa50dd"
+    },
+    {
+      "chunk_id": "9001bca4e1b86bfeedddfabd04edf67dbcf714098f8ba1f3e96b1639beb0aa34",
+      "document_id": "cedar-demo-handbook",
+      "version": "0.1.0",
+      "section_id": "hours",
+      "title": "Opening hours",
+      "text": "Cedar Demo Practice is open Monday to Thursday, 08:30 to 18:30, and Friday, 08:30 to 16:00.",
+      "content_hash": "7d8c662460d20cd7774d996cdba7c3a1c8071e6240502ad7c79420859cef41d2"
+    },
+    {
+      "chunk_id": "9b3b247c7b8dd13cbd9fb056d47d8b4579b6086de985cd908b8f73a4351b8def",
+      "document_id": "cedar-demo-handbook",
+      "version": "0.1.0",
+      "section_id": "prescriptions",
+      "title": "Repeat prescription procedure",
+      "text": "Repeat prescription requests are recorded for staff review. No medicine is ordered or changed in this demo.",
+      "content_hash": "3b696ed36f083d20df82c473c366f12b56b44e64c5f34334ac11d0d665a491c2"
+    },
+    {
+      "chunk_id": "a51b02b47117c1b385571628d256847d4d87c178be4b75b575411c50141ec817",
+      "document_id": "cedar-demo-handbook",
+      "version": "0.1.0",
+      "section_id": "appointments",
+      "title": "Appointment requests",
+      "text": "Appointment requests are recorded for staff review. Availability is not confirmed by this demo.",
+      "content_hash": "2affad880a2a416237da9707b65f713bb78c04ee47214f0055c93b49d9e7b773"
+    }
+  ]
+}

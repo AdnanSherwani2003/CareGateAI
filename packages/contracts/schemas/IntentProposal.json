@@ -1,0 +1,282 @@
+{
+  "$defs": {
+    "DraftFields": {
+      "additionalProperties": false,
+      "properties": {
+        "callback_id": {
+          "anyOf": [
+            {
+              "maxLength": 29,
+              "minLength": 9,
+              "pattern": "^DEMO-[A-Z0-9]{4,24}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Callback Id"
+        },
+        "patient_name": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "minLength": 6,
+              "pattern": "^Demo [A-Za-z .'-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Patient Name"
+        },
+        "preferred_day": {
+          "anyOf": [
+            {
+              "maxLength": 40,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Preferred Day"
+        }
+      },
+      "required": [
+        "patient_name",
+        "callback_id",
+        "preferred_day"
+      ],
+      "title": "DraftFields",
+      "type": "object"
+    },
+    "PatientFields": {
+      "additionalProperties": false,
+      "properties": {
+        "additional_info": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Additional Info"
+        },
+        "appointment_id": {
+          "anyOf": [
+            {
+              "pattern": "^DEMO-A[A-Z0-9]{4,24}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Appointment Id"
+        },
+        "callback_id": {
+          "anyOf": [
+            {
+              "maxLength": 29,
+              "minLength": 9,
+              "pattern": "^DEMO-[A-Z0-9]{4,24}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Callback Id"
+        },
+        "date_of_birth": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Date Of Birth"
+        },
+        "patient_id": {
+          "anyOf": [
+            {
+              "pattern": "^DEMO-P[A-Z0-9]{4,24}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Patient Id"
+        },
+        "patient_name": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "minLength": 6,
+              "pattern": "^Demo [A-Za-z .'-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Patient Name"
+        },
+        "preferred_date": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Preferred Date"
+        },
+        "preferred_day": {
+          "anyOf": [
+            {
+              "maxLength": 40,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Preferred Day"
+        },
+        "preferred_time": {
+          "anyOf": [
+            {
+              "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Preferred Time"
+        },
+        "prescription_id": {
+          "anyOf": [
+            {
+              "pattern": "^DEMO-RX[A-Z0-9]{4,24}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prescription Id"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "maxLength": 160,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        }
+      },
+      "required": [
+        "patient_name",
+        "callback_id",
+        "preferred_day"
+      ],
+      "title": "PatientFields",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "clear_fields": {
+      "items": {
+        "enum": [
+          "patient_name",
+          "callback_id",
+          "preferred_day",
+          "date_of_birth",
+          "patient_id",
+          "preferred_date",
+          "preferred_time",
+          "reason",
+          "additional_info",
+          "prescription_id",
+          "appointment_id"
+        ],
+        "type": "string"
+      },
+      "maxItems": 11,
+      "title": "Clear Fields",
+      "type": "array"
+    },
+    "fields": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DraftFields"
+        },
+        {
+          "$ref": "#/$defs/PatientFields"
+        }
+      ],
+      "title": "Fields"
+    },
+    "intents": {
+      "items": {
+        "enum": [
+          "APPOINTMENT",
+          "BLOOD_TEST",
+          "REPEAT_PRESCRIPTION",
+          "CANCELLATION"
+        ],
+        "type": "string"
+      },
+      "maxItems": 4,
+      "title": "Intents",
+      "type": "array"
+    },
+    "query": {
+      "enum": [
+        "ADMIN",
+        "POLICY",
+        "UNKNOWN"
+      ],
+      "title": "Query",
+      "type": "string"
+    }
+  },
+  "required": [
+    "intents",
+    "fields",
+    "clear_fields",
+    "query"
+  ],
+  "title": "IntentProposal",
+  "type": "object"
+}

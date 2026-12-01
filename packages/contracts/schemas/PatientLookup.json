@@ -1,0 +1,43 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "const": "0.9.0",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "date_of_birth": {
+      "title": "Date Of Birth",
+      "type": "string"
+    },
+    "expected_revision": {
+      "maximum": 2147483646,
+      "minimum": 0,
+      "title": "Expected Revision",
+      "type": "integer"
+    },
+    "generation_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "title": "Generation Id",
+      "type": "string"
+    },
+    "patient_id": {
+      "title": "Patient Id",
+      "type": "string"
+    },
+    "patient_name": {
+      "title": "Patient Name",
+      "type": "string"
+    }
+  },
+  "required": [
+    "contract_version",
+    "generation_id",
+    "expected_revision",
+    "patient_name",
+    "date_of_birth",
+    "patient_id"
+  ],
+  "title": "PatientLookup",
+  "type": "object"
+}

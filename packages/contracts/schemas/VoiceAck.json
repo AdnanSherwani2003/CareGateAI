@@ -1,0 +1,21 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "recorded": {
+      "const": true,
+      "title": "Recorded",
+      "type": "boolean"
+    },
+    "session_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "title": "Session Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "session_id",
+    "recorded"
+  ],
+  "title": "VoiceAck",
+  "type": "object"
+}

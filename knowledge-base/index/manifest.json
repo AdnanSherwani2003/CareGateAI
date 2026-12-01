@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.4.0",
+  "enabled": true,
+  "active": {
+    "clinic_001": "44c9550b5f582c2bbffda77f7b93cdf17c559f7f6b97e98730d7218c356c0bdb",
+    "clinic_002": "fdfeb363d6393595f2674ca4d84a49b942157eb0b6038b9fabbf78ba323852d8",
+    "clinic_003": "69a11123ff36f20e9bab5ae554f4faadec89920f16f87eff260b73720521412d"
+  },
+  "previous": {
+    "clinic_001": "f6a3c73f8fe3cb383c5fc228731438be76d40a81f66fecd16324d3e54f5ce843",
+    "clinic_002": "ab021efdfd4a8a84eefb85489b264f6d8208c500695cee2b3a0fb3eb5ad87169",
+    "clinic_003": "7dfca060644d8d3a7d29254a6b0d6077dd132db015ec733e95afb923fb6bda43"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": "0.4.0",
+  "index_version": "bm25-0.4.0",
+  "surgery_id": "clinic_003",
+  "snapshot_id": "69a11123ff36f20e9bab5ae554f4faadec89920f16f87eff260b73720521412d",
+  "chunks": [
+    {
+      "chunk_id": "14f54c9a7df6c8d6c5273b6b703a3c52dd709290c1a5cdb73f14f0168becf799",
+      "document_id": "cedar-demo-handbook",
+      "version": "0.1.1",
+      "section_id": "blood-tests",
+      "title": "Blood test requests",
+      "text": "For a synthetic blood test request, say you want a blood test, provide a fictional name starting with 'Demo ' and a callback ID such as DEMO-LOCAL001, then review the summary and explicitly confirm it. A preferred weekday is optional. In backend mode, confirmed requests are saved locally for simulated staff review; wait for the demo's saved confirmation before treating a request as submitted. Offline mode keeps the exercise in memory only; nothing is sent to staff or saved to the database. Neither mode contacts real staff, sends notifications or guarantees a response or follow-up. This demo does not determine clinical eligibility or schedule a blood test.",
+      "content_hash": "17ca6fea1ff88686aef9370c711510a5f39546f61eea08a2d50483b3a5aee9d4"
+    },
+    {
+      "chunk_id": "2ccd15624fe4ef0f2e38a62e41ed093c0c33f11fc80b3efa3c9f3e154b2aa95c",
+      "document_id": "cedar-demo-handbook",
+      "version": "0.1.1",
+      "section_id": "appointments",
+      "title": "Appointment requests",
+      "text": "For a synthetic appointment request, say you want an appointment, provide a fictional name starting with 'Demo ' and a callback ID such as DEMO-LOCAL001, then review the summary and explicitly confirm it. A preferred weekday is optional and does not confirm availability. In backend mode, confirmed requests are saved locally for simulated staff review; wait for the demo's saved confirmation before treating a request as submitted. Offline mode keeps the exercise in memory only; nothing is sent to staff or saved to the database. Neither mode contacts real staff, sends notifications or guarantees a response or follow-up. This demo does not book an appointment.",
+      "content_hash": "a29527c2fcced149a435587ec5f1f22870878dca8bb104105e7395fecebb0adb"
+    },
+    {
+      "chunk_id": "5723d5d00e59ca386ee3b3e97f931c66767e085bf55afa330e688ac442606be5",
+      "document_id": "cedar-demo-handbook",
+      "version": "0.1.1",
+      "section_id": "hours",
+      "title": "Opening hours and opening times",
+      "text": "Cedar Demo Practice's regular weekday opening hours are Monday to Thursday, 08:30 to 18:30, and Friday, 08:30 to 16:00. All opening times are UK local time (Europe/London). Weekend and bank holiday opening hours are unspecified in this synthetic handbook; neither opening nor closure on those days is established.",
+      "content_hash": "5f460e011c13eed2ba996de8690c0fcd66eb3caadc9b6da85fb52a8d74834200"
+    },
+    {
+      "chunk_id": "95db80a53eb68b452fe997f41f6d6c6584a66847f84f78aeeb9c2c1e8e27519a",
+      "document_id": "cedar-demo-handbook",
+      "version": "0.1.1",
+      "section_id": "cancellations",
+      "title": "Cancellation procedure",
+      "text": "For a synthetic cancellation request, say you want to cancel an appointment, provide a fictional name starting with 'Demo ' and a callback ID such as DEMO-LOCAL001, then review the summary and explicitly confirm it. In backend mode, confirmed requests are saved locally for simulated staff review; wait for the demo's saved confirmation before treating a request as submitted. Offline mode keeps the exercise in memory only; nothing is sent to staff or saved to the database. Neither mode contacts real staff, sends notifications or guarantees a response or follow-up. Recording this request does not cancel an actual appointment.",
+      "content_hash": "510b15305bf0a650886b70fc9fa3151f349cc5ca8a5f81513da0e9e998506495"
+    },
+    {
+      "chunk_id": "c55bed4322262b4399710128d465811c421528da50fda89445f0bcb2e47c8b01",
+      "document_id": "cedar-demo-handbook",
+      "version": "0.1.1",
+      "section_id": "prescriptions",
+      "title": "Repeat prescription procedure",
+      "text": "For a synthetic repeat prescription request, say you want a repeat prescription, provide a fictional name starting with 'Demo ' and a callback ID such as DEMO-LOCAL001, then review the summary and explicitly confirm it. In backend mode, confirmed requests are saved locally for simulated staff review; wait for the demo's saved confirmation before treating a request as submitted. Offline mode keeps the exercise in memory only; nothing is sent to staff or saved to the database. Neither mode contacts real staff, sends notifications or guarantees a response or follow-up. No medicine is ordered or changed in this demo, and no prescription approval or processing time is promised.",
+      "content_hash": "7dabd0ac5283ec79098c1530d1b164d2bcda4590cc209593ed5510278d8702e7"
+    }
+  ]
+}

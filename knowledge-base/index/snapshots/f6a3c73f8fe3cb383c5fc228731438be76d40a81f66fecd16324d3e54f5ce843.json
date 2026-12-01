@@ -1,0 +1,53 @@
+{
+  "schema_version": "0.4.0",
+  "index_version": "bm25-0.4.0",
+  "surgery_id": "clinic_001",
+  "snapshot_id": "f6a3c73f8fe3cb383c5fc228731438be76d40a81f66fecd16324d3e54f5ce843",
+  "chunks": [
+    {
+      "chunk_id": "209835829e1106318f4db888d1eec02377f9f0a0636aa7f8fea7c47db7f5ce99",
+      "document_id": "maple-demo-handbook",
+      "version": "0.1.0",
+      "section_id": "prescriptions",
+      "title": "Repeat prescription procedure",
+      "text": "Repeat prescription requests are recorded for staff review. No medicine is ordered or changed in this demo.",
+      "content_hash": "3b696ed36f083d20df82c473c366f12b56b44e64c5f34334ac11d0d665a491c2"
+    },
+    {
+      "chunk_id": "441ffdb0d01c47ce5b7a666afb40bd51ead469b79cab396d1b7bc0bd2f5962a8",
+      "document_id": "maple-demo-handbook",
+      "version": "0.1.0",
+      "section_id": "hours",
+      "title": "Opening hours",
+      "text": "Maple Demo Practice is open Monday to Friday, 08:00 to 18:00.",
+      "content_hash": "88708b1d6a5d6d69f0179423da17d2b687218d1ba44d22f1c446183a1a8fbe1d"
+    },
+    {
+      "chunk_id": "c0b033d986d007ecd693e179d8620e8a01e6ef437546a8cc555caa7685bb0cb5",
+      "document_id": "maple-demo-handbook",
+      "version": "0.1.0",
+      "section_id": "appointments",
+      "title": "Appointment requests",
+      "text": "Appointment requests are recorded for staff review. Availability is not confirmed by this demo.",
+      "content_hash": "2affad880a2a416237da9707b65f713bb78c04ee47214f0055c93b49d9e7b773"
+    },
+    {
+      "chunk_id": "dddb07d8f05e6ed4e7cbc9606bc9bfa404994b0fa73679a1874229ee5700ade2",
+      "document_id": "maple-demo-handbook",
+      "version": "0.1.0",
+      "section_id": "blood-tests",
+      "title": "Blood test requests",
+      "text": "Blood test requests are recorded for staff review. This demo does not determine clinical eligibility.",
+      "content_hash": "871e85a210b324dc2ceeb1b84e2bedda2f9dcd07358a9cbf00f98d5fddaa50dd"
+    },
+    {
+      "chunk_id": "fbd51d36e6c49cab5f51ab5107aa90dd069f6cf1ccfaf3e791e55e649783578c",
+      "document_id": "maple-demo-handbook",
+      "version": "0.1.0",
+      "section_id": "cancellations",
+      "title": "Cancellation procedure",
+      "text": "Cancellation requests are recorded for staff review. This demo cannot cancel an actual appointment.",
+      "content_hash": "2b0630b1b988989a795445d7d0acce17ffa110b0f298e1696f8e1993a4b8a84e"
+    }
+  ]
+}

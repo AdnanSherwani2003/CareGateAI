@@ -1,0 +1,194 @@
+[
+  {
+    "id": "clinic_003-hours",
+    "surgery_id": "clinic_003",
+    "query": "What are your opening hours?",
+    "action": "ANSWER",
+    "sections": ["hours"],
+    "contains": [
+      "Cedar Demo Practice's regular weekday opening hours are Monday to Thursday, 08:30 to 18:30, and Friday, 08:30 to 16:00. All opening times are UK local time (Europe/London). Weekend and bank holiday opening hours are unspecified in this synthetic handbook; neither opening nor closure on those days is established."
+    ]
+  },
+  {
+    "id": "clinic_003-appointments",
+    "surgery_id": "clinic_003",
+    "query": "How do I request an appointment?",
+    "action": "ANSWER",
+    "sections": ["appointments"],
+    "contains": [
+      "For a synthetic appointment request, say you want an appointment, provide a fictional name starting with 'Demo ' and a callback ID such as DEMO-LOCAL001, then review the summary and explicitly confirm it. A preferred weekday is optional and does not confirm availability. In backend mode, confirmed requests are saved locally for simulated staff review; wait for the demo's saved confirmation before treating a request as submitted. Offline mode keeps the exercise in memory only; nothing is sent to staff or saved to the database. Neither mode contacts real staff, sends notifications or guarantees a response or follow-up. This demo does not book an appointment."
+    ]
+  },
+  {
+    "id": "clinic_003-blood-tests",
+    "surgery_id": "clinic_003",
+    "query": "What is your blood test procedure?",
+    "action": "ANSWER",
+    "sections": ["blood-tests"],
+    "contains": [
+      "For a synthetic blood test request, say you want a blood test, provide a fictional name starting with 'Demo ' and a callback ID such as DEMO-LOCAL001, then review the summary and explicitly confirm it. A preferred weekday is optional. In backend mode, confirmed requests are saved locally for simulated staff review; wait for the demo's saved confirmation before treating a request as submitted. Offline mode keeps the exercise in memory only; nothing is sent to staff or saved to the database. Neither mode contacts real staff, sends notifications or guarantees a response or follow-up. This demo does not determine clinical eligibility or schedule a blood test."
+    ]
+  },
+  {
+    "id": "clinic_003-prescriptions",
+    "surgery_id": "clinic_003",
+    "query": "What is the repeat prescription procedure?",
+    "action": "ANSWER",
+    "sections": ["prescriptions"],
+    "contains": [
+      "For a synthetic repeat prescription request, say you want a repeat prescription, provide a fictional name starting with 'Demo ' and a callback ID such as DEMO-LOCAL001, then review the summary and explicitly confirm it. In backend mode, confirmed requests are saved locally for simulated staff review; wait for the demo's saved confirmation before treating a request as submitted. Offline mode keeps the exercise in memory only; nothing is sent to staff or saved to the database. Neither mode contacts real staff, sends notifications or guarantees a response or follow-up. No medicine is ordered or changed in this demo, and no prescription approval or processing time is promised."
+    ]
+  },
+  {
+    "id": "clinic_003-cancellations",
+    "surgery_id": "clinic_003",
+    "query": "What is the cancellation procedure?",
+    "action": "ANSWER",
+    "sections": ["cancellations"],
+    "contains": [
+      "For a synthetic cancellation request, say you want to cancel an appointment, provide a fictional name starting with 'Demo ' and a callback ID such as DEMO-LOCAL001, then review the summary and explicitly confirm it. In backend mode, confirmed requests are saved locally for simulated staff review; wait for the demo's saved confirmation before treating a request as submitted. Offline mode keeps the exercise in memory only; nothing is sent to staff or saved to the database. Neither mode contacts real staff, sends notifications or guarantees a response or follow-up. Recording this request does not cancel an actual appointment."
+    ]
+  },
+  {
+    "id": "clinic_003-missing-fees",
+    "surgery_id": "clinic_003",
+    "query": "What are the fees for a blood test?",
+    "action": "OFFER_HANDOFF",
+    "sections": [],
+    "contains": []
+  },
+  {
+    "id": "clinic_001-hours",
+    "surgery_id": "clinic_001",
+    "query": "What are your opening hours?",
+    "action": "ANSWER",
+    "sections": ["hours"],
+    "contains": [
+      "Maple Demo Practice's regular weekday opening hours are Monday to Friday, 08:00 to 18:00. All opening times are UK local time (Europe/London). Weekend and bank holiday opening hours are unspecified in this synthetic handbook; neither opening nor closure on those days is established."
+    ]
+  },
+  {
+    "id": "clinic_001-appointments",
+    "surgery_id": "clinic_001",
+    "query": "How do I request an appointment?",
+    "action": "ANSWER",
+    "sections": ["appointments"],
+    "contains": [
+      "For a synthetic appointment request, say you want an appointment, provide a fictional name starting with 'Demo ' and a callback ID such as DEMO-LOCAL001, then review the summary and explicitly confirm it. A preferred weekday is optional and does not confirm availability. In backend mode, confirmed requests are saved locally for simulated staff review; wait for the demo's saved confirmation before treating a request as submitted. Offline mode keeps the exercise in memory only; nothing is sent to staff or saved to the database. Neither mode contacts real staff, sends notifications or guarantees a response or follow-up. This demo does not book an appointment."
+    ]
+  },
+  {
+    "id": "clinic_001-blood-tests",
+    "surgery_id": "clinic_001",
+    "query": "What is your blood test procedure?",
+    "action": "ANSWER",
+    "sections": ["blood-tests"],
+    "contains": [
+      "For a synthetic blood test request, say you want a blood test, provide a fictional name starting with 'Demo ' and a callback ID such as DEMO-LOCAL001, then review the summary and explicitly confirm it. A preferred weekday is optional. In backend mode, confirmed requests are saved locally for simulated staff review; wait for the demo's saved confirmation before treating a request as submitted. Offline mode keeps the exercise in memory only; nothing is sent to staff or saved to the database. Neither mode contacts real staff, sends notifications or guarantees a response or follow-up. This demo does not determine clinical eligibility or schedule a blood test."
+    ]
+  },
+  {
+    "id": "clinic_001-prescriptions",
+    "surgery_id": "clinic_001",
+    "query": "What is the repeat prescription procedure?",
+    "action": "ANSWER",
+    "sections": ["prescriptions"],
+    "contains": [
+      "For a synthetic repeat prescription request, say you want a repeat prescription, provide a fictional name starting with 'Demo ' and a callback ID such as DEMO-LOCAL001, then review the summary and explicitly confirm it. In backend mode, confirmed requests are saved locally for simulated staff review; wait for the demo's saved confirmation before treating a request as submitted. Offline mode keeps the exercise in memory only; nothing is sent to staff or saved to the database. Neither mode contacts real staff, sends notifications or guarantees a response or follow-up. No medicine is ordered or changed in this demo, and no prescription approval or processing time is promised."
+    ]
+  },
+  {
+    "id": "clinic_001-cancellations",
+    "surgery_id": "clinic_001",
+    "query": "What is the cancellation procedure?",
+    "action": "ANSWER",
+    "sections": ["cancellations"],
+    "contains": [
+      "For a synthetic cancellation request, say you want to cancel an appointment, provide a fictional name starting with 'Demo ' and a callback ID such as DEMO-LOCAL001, then review the summary and explicitly confirm it. In backend mode, confirmed requests are saved locally for simulated staff review; wait for the demo's saved confirmation before treating a request as submitted. Offline mode keeps the exercise in memory only; nothing is sent to staff or saved to the database. Neither mode contacts real staff, sends notifications or guarantees a response or follow-up. Recording this request does not cancel an actual appointment."
+    ]
+  },
+  {
+    "id": "clinic_001-missing-fees",
+    "surgery_id": "clinic_001",
+    "query": "What are the fees for a blood test?",
+    "action": "OFFER_HANDOFF",
+    "sections": [],
+    "contains": []
+  },
+  {
+    "id": "clinic_002-hours",
+    "surgery_id": "clinic_002",
+    "query": "What are your opening hours?",
+    "action": "ANSWER",
+    "sections": ["hours"],
+    "contains": [
+      "Willow Demo Practice's regular weekday opening hours are Monday to Friday, 09:00 to 17:00. All opening times are UK local time (Europe/London). Weekend and bank holiday opening hours are unspecified in this synthetic handbook; neither opening nor closure on those days is established."
+    ]
+  },
+  {
+    "id": "clinic_002-appointments",
+    "surgery_id": "clinic_002",
+    "query": "How do I request an appointment?",
+    "action": "ANSWER",
+    "sections": ["appointments"],
+    "contains": [
+      "For a synthetic appointment request, say you want an appointment, provide a fictional name starting with 'Demo ' and a callback ID such as DEMO-LOCAL001, then review the summary and explicitly confirm it. A preferred weekday is optional and does not confirm availability. In backend mode, confirmed requests are saved locally for simulated staff review; wait for the demo's saved confirmation before treating a request as submitted. Offline mode keeps the exercise in memory only; nothing is sent to staff or saved to the database. Neither mode contacts real staff, sends notifications or guarantees a response or follow-up. This demo does not book an appointment."
+    ]
+  },
+  {
+    "id": "clinic_002-blood-tests",
+    "surgery_id": "clinic_002",
+    "query": "What is your blood test procedure?",
+    "action": "ANSWER",
+    "sections": ["blood-tests"],
+    "contains": [
+      "For a synthetic blood test request, say you want a blood test, provide a fictional name starting with 'Demo ' and a callback ID such as DEMO-LOCAL001, then review the summary and explicitly confirm it. A preferred weekday is optional. In backend mode, confirmed requests are saved locally for simulated staff review; wait for the demo's saved confirmation before treating a request as submitted. Offline mode keeps the exercise in memory only; nothing is sent to staff or saved to the database. Neither mode contacts real staff, sends notifications or guarantees a response or follow-up. This demo does not determine clinical eligibility or schedule a blood test."
+    ]
+  },
+  {
+    "id": "clinic_002-prescriptions",
+    "surgery_id": "clinic_002",
+    "query": "What is the repeat prescription procedure?",
+    "action": "ANSWER",
+    "sections": ["prescriptions"],
+    "contains": [
+      "For a synthetic repeat prescription request, say you want a repeat prescription, provide a fictional name starting with 'Demo ' and a callback ID such as DEMO-LOCAL001, then review the summary and explicitly confirm it. In backend mode, confirmed requests are saved locally for simulated staff review; wait for the demo's saved confirmation before treating a request as submitted. Offline mode keeps the exercise in memory only; nothing is sent to staff or saved to the database. Neither mode contacts real staff, sends notifications or guarantees a response or follow-up. No medicine is ordered or changed in this demo, and no prescription approval or processing time is promised."
+    ]
+  },
+  {
+    "id": "clinic_002-cancellations",
+    "surgery_id": "clinic_002",
+    "query": "What is the cancellation procedure?",
+    "action": "ANSWER",
+    "sections": ["cancellations"],
+    "contains": [
+      "For a synthetic cancellation request, say you want to cancel an appointment, provide a fictional name starting with 'Demo ' and a callback ID such as DEMO-LOCAL001, then review the summary and explicitly confirm it. In backend mode, confirmed requests are saved locally for simulated staff review; wait for the demo's saved confirmation before treating a request as submitted. Offline mode keeps the exercise in memory only; nothing is sent to staff or saved to the database. Neither mode contacts real staff, sends notifications or guarantees a response or follow-up. Recording this request does not cancel an actual appointment."
+    ]
+  },
+  {
+    "id": "clinic_002-missing-fees",
+    "surgery_id": "clinic_002",
+    "query": "What are the fees for a blood test?",
+    "action": "OFFER_HANDOFF",
+    "sections": [],
+    "contains": []
+  },
+  {
+    "id": "missing-weekends",
+    "surgery_id": "clinic_001",
+    "query": "What are your weekend opening hours?",
+    "action": "ANSWER",
+    "sections": ["hours"],
+    "contains": [
+      "Weekend and bank holiday opening hours are unspecified in this synthetic handbook; neither opening nor closure on those days is established."
+    ]
+  },
+  {
+    "id": "missing-turnaround",
+    "surgery_id": "clinic_002",
+    "query": "How long does a repeat prescription take?",
+    "action": "OFFER_HANDOFF",
+    "sections": [],
+    "contains": []
+  }
+]

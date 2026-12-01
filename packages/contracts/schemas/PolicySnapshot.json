@@ -1,0 +1,103 @@
+{
+  "$defs": {
+    "PolicyChunk": {
+      "additionalProperties": false,
+      "properties": {
+        "chunk_id": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Chunk Id",
+          "type": "string"
+        },
+        "content_hash": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Content Hash",
+          "type": "string"
+        },
+        "document_id": {
+          "title": "Document Id",
+          "type": "string"
+        },
+        "section_id": {
+          "enum": [
+            "hours",
+            "appointments",
+            "blood-tests",
+            "prescriptions",
+            "cancellations"
+          ],
+          "title": "Section Id",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "chunk_id",
+        "document_id",
+        "version",
+        "section_id",
+        "title",
+        "text",
+        "content_hash"
+      ],
+      "title": "PolicyChunk",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "chunks": {
+      "items": {
+        "$ref": "#/$defs/PolicyChunk"
+      },
+      "maxItems": 100,
+      "minItems": 1,
+      "title": "Chunks",
+      "type": "array"
+    },
+    "index_version": {
+      "const": "bm25-0.4.0",
+      "title": "Index Version",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "0.4.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "snapshot_id": {
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Snapshot Id",
+      "type": "string"
+    },
+    "surgery_id": {
+      "title": "Surgery Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "index_version",
+    "surgery_id",
+    "snapshot_id",
+    "chunks"
+  ],
+  "title": "PolicySnapshot",
+  "type": "object"
+}

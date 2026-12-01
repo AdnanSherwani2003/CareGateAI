@@ -1,0 +1,53 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "call_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "title": "Call Id",
+      "type": "string"
+    },
+    "contract_version": {
+      "const": "0.1.0",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "generation_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "title": "Generation Id",
+      "type": "string"
+    },
+    "sequence": {
+      "minimum": 1,
+      "title": "Sequence",
+      "type": "integer"
+    },
+    "surgery_id": {
+      "pattern": "^clinic_[0-9]{3}$",
+      "title": "Surgery Id",
+      "type": "string"
+    },
+    "transcript": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Transcript",
+      "type": "string"
+    },
+    "turn_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "title": "Turn Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "contract_version",
+    "call_id",
+    "turn_id",
+    "generation_id",
+    "surgery_id",
+    "sequence",
+    "transcript"
+  ],
+  "title": "TurnRequest",
+  "type": "object"
+}

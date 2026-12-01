@@ -1,0 +1,90 @@
+[
+  {
+    "name": "valid fictional draft",
+    "schema": "DraftIntake",
+    "valid": true,
+    "payload": {
+      "request_id": "00000000-0000-0000-0000-000000000001",
+      "intent": "APPOINTMENT",
+      "fields": {
+        "patient_name": "Demo Patient",
+        "callback_id": "DEMO-TEST001",
+        "preferred_day": null
+      }
+    }
+  },
+  {
+    "name": "incomplete draft is structurally allowed",
+    "schema": "DraftIntake",
+    "valid": true,
+    "payload": {
+      "request_id": "00000000-0000-0000-0000-000000000001",
+      "intent": "BLOOD_TEST",
+      "fields": { "patient_name": null, "callback_id": null, "preferred_day": null }
+    }
+  },
+  {
+    "name": "real phone format is rejected",
+    "schema": "DraftIntake",
+    "valid": false,
+    "payload": {
+      "request_id": "00000000-0000-0000-0000-000000000001",
+      "intent": "APPOINTMENT",
+      "fields": {
+        "patient_name": "Demo Patient",
+        "callback_id": "+441234567890",
+        "preferred_day": null
+      }
+    }
+  },
+  {
+    "name": "opening hours cannot become identity intake",
+    "schema": "DraftIntake",
+    "valid": false,
+    "payload": {
+      "request_id": "00000000-0000-0000-0000-000000000001",
+      "intent": "OPENING_HOURS",
+      "fields": { "patient_name": null, "callback_id": null, "preferred_day": null }
+    }
+  },
+  {
+    "name": "confirmation cannot be false",
+    "schema": "ConfirmRequest",
+    "valid": false,
+    "payload": {
+      "contract_version": "0.2.0",
+      "generation_id": "00000000-0000-0000-0000-000000000001",
+      "expected_revision": 1,
+      "caller_confirmed": false
+    }
+  },
+  {
+    "name": "revision is not coerced",
+    "schema": "ConfirmRequest",
+    "valid": false,
+    "payload": {
+      "contract_version": "0.2.0",
+      "generation_id": "00000000-0000-0000-0000-000000000001",
+      "expected_revision": "1",
+      "caller_confirmed": true
+    }
+  },
+  {
+    "name": "role injection rejected at login",
+    "schema": "StaffLogin",
+    "valid": false,
+    "payload": { "email": "demo@caregate.test", "password": "test", "role": "PRACTICE_ADMIN" }
+  },
+  {
+    "name": "caller cannot override tenant on confirmation",
+    "schema": "ConfirmRequest",
+    "valid": false,
+    "payload": {
+      "contract_version": "0.2.0",
+      "generation_id": "00000000-0000-0000-0000-000000000001",
+      "expected_revision": 1,
+      "caller_confirmed": true,
+      "surgery_id": "clinic_002"
+    }
+  }
+]

@@ -1,0 +1,156 @@
+name: caregate
+
+services:
+  api:
+    image: caregate-api:local
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    environment:
+      CAREGATE_MODE: mock
+      API_HOST: 0.0.0.0
+      API_PORT: "3001"
+      DATABASE_URL: mysql://caregate_app:${MYSQL_APP_PASSWORD:-caregate_runtime_local_only}@mysql:3306/${MYSQL_DATABASE:-caregate}
+      PUBLIC_ORIGIN: http://127.0.0.1:3000
+      CAREGATE_VOICE_ENABLED: ${CAREGATE_VOICE_ENABLED:-false}
+      LIVEKIT_URL: ws://127.0.0.1:7880
+      LIVEKIT_API_URL: http://livekit:7880
+      LIVEKIT_API_KEY: devkey
+      LIVEKIT_API_SECRET: secret
+      CAREGATE_VOICE_MAX_SESSION_SECONDS: ${CAREGATE_VOICE_MAX_SESSION_SECONDS:-600}
+      CAREGATE_VOICE_MAX_TURNS: ${CAREGATE_VOICE_MAX_TURNS:-100}
+      CAREGATE_VOICE_PROCESSING_TIMEOUT_SECONDS: ${CAREGATE_VOICE_PROCESSING_TIMEOUT_SECONDS:-30}
+      CAREGATE_VOICE_SILENCE_TIMEOUT_SECONDS: ${CAREGATE_VOICE_SILENCE_TIMEOUT_SECONDS:-60}
+      CAREGATE_VOICE_RECONNECT_GRACE_SECONDS: ${CAREGATE_VOICE_RECONNECT_GRACE_SECONDS:-15}
+    depends_on:
+      bootstrap:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:3001:3001"
+    volumes:
+      - ./knowledge-base/index:/workspace/knowledge-base/index:ro
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3001/health/ready').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    init: true
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    environment:
+      API_INTERNAL_URL: http://api:3001
+      PUBLIC_ORIGIN: http://127.0.0.1:3000
+      NEXT_TELEMETRY_DISABLED: "1"
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    init: true
+
+  agent:
+    build:
+      context: .
+      dockerfile: services/ai-agent/Dockerfile
+    ports:
+      - "127.0.0.1:3002:3002"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:3002/health/ready', timeout=3)",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    init: true
+
+  mysql:
+    image: mysql:8.4.8
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-caregate_local_root_only}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-caregate}
+      MYSQL_USER: ${MYSQL_USER:-caregate}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-caregate_local_only}
+      MYSQL_ROOT_HOST: "%"
+    ports:
+      - "127.0.0.1:3307:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "MYSQL_PWD=$$MYSQL_PASSWORD mysql --user=$$MYSQL_USER --database=$$MYSQL_DATABASE --execute='SELECT 1'",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  livekit:
+    image: livekit/livekit-server:v1.9.12
+    profiles: ["infrastructure"]
+    command:
+      [
+        "--config",
+        "/etc/caregate-livekit.yaml",
+        "--dev",
+        "--bind",
+        "0.0.0.0",
+        "--node-ip",
+        "127.0.0.1",
+      ]
+    volumes:
+      - ./infrastructure/livekit.yaml:/etc/caregate-livekit.yaml:ro
+    ports:
+      - "127.0.0.1:7880:7880"
+      - "127.0.0.1:7881:7881"
+      - "127.0.0.1:7882:7882/udp"
+
+  bootstrap:
+    image: caregate-api:local
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    environment:
+      CAREGATE_MODE: mock
+      DATABASE_MIGRATION_URL: mysql://root:${MYSQL_ROOT_PASSWORD:-caregate_local_root_only}@mysql:3306/${MYSQL_DATABASE:-caregate}
+      MYSQL_APP_PASSWORD: ${MYSQL_APP_PASSWORD:-caregate_runtime_local_only}
+      DEMO_SEED_PASSWORD: ${DEMO_SEED_PASSWORD:-CareGate-local-demo-only!1}
+      CAREGATE_DEMO_PATIENT_COUNT: ${CAREGATE_DEMO_PATIENT_COUNT:-20}
+    command:
+      [
+        "sh",
+        "-c",
+        "pnpm --filter @caregate/api db:deploy && node apps/api/dist/database/provision.js && node apps/api/dist/database/seed.js",
+      ]
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+volumes:
+  mysql-data:

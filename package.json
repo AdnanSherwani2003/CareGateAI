@@ -1,0 +1,41 @@
+{
+  "name": "caregate",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=24.14.0 <25",
+    "pnpm": "11.25.0"
+  },
+  "scripts": {
+    "build": "pnpm --filter @caregate/contracts build && pnpm --filter @caregate/api build && pnpm --filter @caregate/web build",
+    "dev:api": "pnpm --filter @caregate/contracts build && pnpm --filter @caregate/api dev",
+    "dev:web": "pnpm --filter @caregate/web dev",
+    "test": "pnpm --filter @caregate/contracts test && pnpm --filter @caregate/api test",
+    "typecheck": "pnpm --filter @caregate/contracts build && pnpm --filter @caregate/api typecheck && pnpm --filter @caregate/web typecheck",
+    "lint": "eslint apps packages scripts playwright.config.ts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check:fixtures": "node scripts/check-fixtures.mjs",
+    "generate:openapi": "node scripts/generate-openapi.mjs",
+    "check:openapi": "node scripts/generate-openapi.mjs --check",
+    "test:e2e": "playwright test",
+    "test:backend": "node scripts/test-backend.mjs",
+    "test:backend:coverage": "node scripts/test-backend.mjs --coverage",
+    "evaluate:release": "pnpm --filter @caregate/contracts build && pnpm --filter @caregate/api build && node scripts/evaluate-recovery.mjs && uv run --frozen --project services/ai-agent python scripts/evaluate-release.py --synthetic-only",
+    "release:source": "uv run --frozen --project services/ai-agent python scripts/package-release.py",
+    "check": "pnpm lint && pnpm format:check && pnpm test && pnpm typecheck && pnpm check:fixtures && pnpm check:openapi",
+    "doctor": "node scripts/doctor.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@next/eslint-plugin-next": "16.4.6",
+    "@types/jest": "30.0.0",
+    "@types/node": "24.10.1",
+    "eslint": "10.16.0",
+    "jest": "30.5.2",
+    "prettier": "3.10.1",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.74.0"
+  }
+}

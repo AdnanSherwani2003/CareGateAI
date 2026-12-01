@@ -1,0 +1,44 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "const": "0.5.0",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "recovery_consent": {
+      "default": false,
+      "title": "Recovery Consent",
+      "type": "boolean"
+    },
+    "resume_token": {
+      "pattern": "^[A-Za-z0-9_-]{43}$",
+      "title": "Resume Token",
+      "type": "string"
+    },
+    "session_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "title": "Session Id",
+      "type": "string"
+    },
+    "surgery_id": {
+      "pattern": "^clinic_[0-9]{3}$",
+      "title": "Surgery Id",
+      "type": "string"
+    },
+    "synthetic_only": {
+      "const": true,
+      "title": "Synthetic Only",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "contract_version",
+    "session_id",
+    "surgery_id",
+    "resume_token",
+    "synthetic_only"
+  ],
+  "title": "VoiceSessionCreate",
+  "type": "object"
+}

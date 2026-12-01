@@ -1,0 +1,40 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "language": {
+      "default": "en",
+      "maxLength": 16,
+      "minLength": 2,
+      "title": "Language",
+      "type": "string"
+    },
+    "sequence": {
+      "maximum": 100,
+      "minimum": 1,
+      "title": "Sequence",
+      "type": "integer"
+    },
+    "stt_ok": {
+      "default": true,
+      "title": "Stt Ok",
+      "type": "boolean"
+    },
+    "transcript": {
+      "maxLength": 2000,
+      "title": "Transcript",
+      "type": "string"
+    },
+    "turn_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "title": "Turn Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "turn_id",
+    "sequence",
+    "transcript"
+  ],
+  "title": "DialogueTurn",
+  "type": "object"
+}

@@ -1,0 +1,16 @@
+pnpm-lock.yaml
+**/uv.lock
+**/dist
+**/.next
+**/next-env.d.ts
+**/generated
+**/node_modules
+**/.venv
+.cache
+tmp
+evaluations/reports
+packages/contracts/schemas
+docs/openapi.json
+playwright-report
+test-results
+

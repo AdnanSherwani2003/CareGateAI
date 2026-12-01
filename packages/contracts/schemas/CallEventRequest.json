@@ -1,0 +1,58 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "const": "0.2.0",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "event_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "title": "Event Id",
+      "type": "string"
+    },
+    "event_type": {
+      "enum": [
+        "TURN_RECEIVED",
+        "GENERATION_CANCELLED"
+      ],
+      "title": "Event Type",
+      "type": "string"
+    },
+    "generation_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "title": "Generation Id",
+      "type": "string"
+    },
+    "sequence": {
+      "maximum": 2147483646,
+      "minimum": 1,
+      "title": "Sequence",
+      "type": "integer"
+    },
+    "transcript": {
+      "anyOf": [
+        {
+          "maxLength": 2000,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Transcript"
+    }
+  },
+  "required": [
+    "contract_version",
+    "generation_id",
+    "event_id",
+    "event_type",
+    "sequence",
+    "transcript"
+  ],
+  "title": "CallEventRequest",
+  "type": "object"
+}

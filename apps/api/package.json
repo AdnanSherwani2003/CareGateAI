@@ -1,0 +1,35 @@
+{
+  "name": "@caregate/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "pnpm db:generate && tsc -p tsconfig.json",
+    "db:generate": "prisma generate",
+    "db:deploy": "prisma migrate deploy",
+    "db:seed": "node dist/database/seed.js",
+    "db:provision": "node dist/database/provision.js",
+    "test:integration": "pnpm build && node --experimental-vm-modules ../../node_modules/jest/bin/jest.js --runInBand --config jest.integration.config.cjs",
+    "dev": "pnpm build && node --watch dist/main.js",
+    "start": "node dist/main.js",
+    "test": "pnpm build && node --experimental-vm-modules ../../node_modules/jest/bin/jest.js --runInBand --config jest.config.cjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@caregate/contracts": "workspace:*",
+    "@nestjs/common": "12.6.3",
+    "@nestjs/core": "12.6.3",
+    "@nestjs/platform-express": "12.6.3",
+    "@prisma/adapter-mariadb": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "express": "5.3.0",
+    "livekit-server-sdk": "2.20.1",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2"
+  },
+  "devDependencies": {
+    "@nestjs/testing": "12.6.3",
+    "@types/express": "5.0.6",
+    "prisma": "7.10.1"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "$defs": {
+    "VoiceLimits": {
+      "additionalProperties": false,
+      "properties": {
+        "max_turns": {
+          "default": 100,
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Max Turns",
+          "type": "integer"
+        },
+        "processing_timeout_seconds": {
+          "default": 30,
+          "maximum": 60,
+          "minimum": 5,
+          "title": "Processing Timeout Seconds",
+          "type": "integer"
+        },
+        "reconnect_grace_seconds": {
+          "default": 15,
+          "maximum": 60,
+          "minimum": 0,
+          "title": "Reconnect Grace Seconds",
+          "type": "integer"
+        },
+        "session_seconds": {
+          "default": 600,
+          "maximum": 1800,
+          "minimum": 60,
+          "title": "Session Seconds",
+          "type": "integer"
+        },
+        "silence_timeout_seconds": {
+          "default": 60,
+          "maximum": 300,
+          "minimum": 15,
+          "title": "Silence Timeout Seconds",
+          "type": "integer"
+        }
+      },
+      "title": "VoiceLimits",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "call_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "title": "Call Id",
+      "type": "string"
+    },
+    "contract_version": {
+      "const": "0.5.0",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "expires_at": {
+      "title": "Expires At",
+      "type": "string"
+    },
+    "limits": {
+      "$ref": "#/$defs/VoiceLimits"
+    },
+    "participant_identity": {
+      "pattern": "^caller-[a-f0-9-]{36}$",
+      "title": "Participant Identity",
+      "type": "string"
+    },
+    "room_name": {
+      "pattern": "^caregate-[a-f0-9-]{36}$",
+      "title": "Room Name",
+      "type": "string"
+    },
+    "room_token": {
+      "maxLength": 8000,
+      "minLength": 40,
+      "title": "Room Token",
+      "type": "string"
+    },
+    "server_url": {
+      "maxLength": 200,
+      "minLength": 10,
+      "title": "Server Url",
+      "type": "string"
+    },
+    "session_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "title": "Session Id",
+      "type": "string"
+    },
+    "surgery_id": {
+      "pattern": "^clinic_[0-9]{3}$",
+      "title": "Surgery Id",
+      "type": "string"
+    },
+    "token_expires_at": {
+      "title": "Token Expires At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "contract_version",
+    "session_id",
+    "call_id",
+    "surgery_id",
+    "room_name",
+    "participant_identity",
+    "server_url",
+    "room_token",
+    "expires_at",
+    "token_expires_at",
+    "limits"
+  ],
+  "title": "VoiceJoin",
+  "type": "object"
+}

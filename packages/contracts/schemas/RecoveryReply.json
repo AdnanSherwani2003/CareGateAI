@@ -1,0 +1,43 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "const": "0.6.0",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "event_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "title": "Event Id",
+      "type": "string"
+    },
+    "expected_revision": {
+      "minimum": 0,
+      "title": "Expected Revision",
+      "type": "integer"
+    },
+    "generation_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "title": "Generation Id",
+      "type": "string"
+    },
+    "reply": {
+      "enum": [
+        "YES",
+        "STOP",
+        "UNKNOWN"
+      ],
+      "title": "Reply",
+      "type": "string"
+    }
+  },
+  "required": [
+    "contract_version",
+    "event_id",
+    "expected_revision",
+    "generation_id",
+    "reply"
+  ],
+  "title": "RecoveryReply",
+  "type": "object"
+}

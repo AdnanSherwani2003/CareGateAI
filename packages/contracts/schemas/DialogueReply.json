@@ -1,0 +1,380 @@
+{
+  "$defs": {
+    "DialogueTrace": {
+      "additionalProperties": false,
+      "properties": {
+        "prompt_version": {
+          "enum": [
+            "admin-proposal-0.3.0",
+            "admin-proposal-0.4.0",
+            "conversation-plan-0.8.0",
+            "patient-plan-0.9.0"
+          ],
+          "title": "Prompt Version",
+          "type": "string"
+        },
+        "provider_called": {
+          "title": "Provider Called",
+          "type": "boolean"
+        },
+        "provider_id": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Provider Id",
+          "type": "string"
+        },
+        "rule_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Rule Ids",
+          "type": "array"
+        },
+        "safety_route": {
+          "enum": [
+            "ROUTINE",
+            "EMERGENCY",
+            "URGENT",
+            "UNCERTAIN",
+            "ADVICE",
+            "INJECTION"
+          ],
+          "title": "Safety Route",
+          "type": "string"
+        },
+        "safety_version": {
+          "const": "synthetic-rules-0.3.0",
+          "title": "Safety Version",
+          "type": "string"
+        },
+        "validator_version": {
+          "enum": [
+            "template-guard-0.3.0",
+            "template-guard-0.4.0",
+            "template-guard-0.8.0",
+            "template-guard-0.9.0"
+          ],
+          "title": "Validator Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "safety_version",
+        "prompt_version",
+        "validator_version",
+        "provider_id",
+        "provider_called",
+        "safety_route",
+        "rule_ids"
+      ],
+      "title": "DialogueTrace",
+      "type": "object"
+    },
+    "PolicyEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "chunk_id": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Chunk Id",
+          "type": "string"
+        },
+        "content_hash": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Content Hash",
+          "type": "string"
+        },
+        "document_id": {
+          "pattern": "^[a-z][a-z0-9_-]{0,79}$",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "passage": {
+          "maxLength": 800,
+          "minLength": 1,
+          "title": "Passage",
+          "type": "string"
+        },
+        "section_id": {
+          "pattern": "^[a-z][a-z0-9_-]{0,79}$",
+          "title": "Section Id",
+          "type": "string"
+        },
+        "snapshot_id": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Snapshot Id",
+          "type": "string"
+        },
+        "surgery_id": {
+          "pattern": "^clinic_[0-9]{3}$",
+          "title": "Surgery Id",
+          "type": "string"
+        },
+        "version": {
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "surgery_id",
+        "document_id",
+        "version",
+        "section_id",
+        "snapshot_id",
+        "chunk_id",
+        "content_hash",
+        "passage"
+      ],
+      "title": "PolicyEvidence",
+      "type": "object"
+    },
+    "RetrievalTrace": {
+      "additionalProperties": false,
+      "properties": {
+        "candidate_count": {
+          "maximum": 3,
+          "minimum": 0,
+          "title": "Candidate Count",
+          "type": "integer"
+        },
+        "elapsed_ms": {
+          "minimum": 0,
+          "title": "Elapsed Ms",
+          "type": "number"
+        },
+        "embedding_model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Embedding Model"
+        },
+        "index_version": {
+          "const": "bm25-0.4.0",
+          "title": "Index Version",
+          "type": "string"
+        },
+        "outcome": {
+          "enum": [
+            "ANSWER",
+            "DISABLED",
+            "UNAVAILABLE",
+            "NO_SUPPORT",
+            "CONFLICT",
+            "INVALID_EVIDENCE"
+          ],
+          "title": "Outcome",
+          "type": "string"
+        },
+        "query_coverage": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Query Coverage",
+          "type": "number"
+        },
+        "ranking": {
+          "default": "bm25",
+          "enum": [
+            "bm25",
+            "hybrid-rrf"
+          ],
+          "title": "Ranking",
+          "type": "string"
+        },
+        "rrf_score": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rrf Score"
+        },
+        "semantic_score": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": -1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Semantic Score"
+        },
+        "snapshot_id": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 64,
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Snapshot Id"
+        },
+        "top_score": {
+          "minimum": 0,
+          "title": "Top Score",
+          "type": "number"
+        },
+        "version": {
+          "const": "0.4.0",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "version",
+        "index_version",
+        "snapshot_id",
+        "outcome",
+        "candidate_count",
+        "top_score",
+        "query_coverage",
+        "elapsed_ms"
+      ],
+      "title": "RetrievalTrace",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "action": {
+      "enum": [
+        "ASK",
+        "CONFIRM",
+        "RECORDED",
+        "ANSWER",
+        "OFFER_HANDOFF",
+        "HANDOFF",
+        "STOP",
+        "COMPLETE",
+        "ERROR"
+      ],
+      "title": "Action",
+      "type": "string"
+    },
+    "call_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "title": "Call Id",
+      "type": "string"
+    },
+    "contract_version": {
+      "enum": [
+        "0.3.0",
+        "0.4.0",
+        "0.8.0",
+        "0.9.0"
+      ],
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "durable": {
+      "title": "Durable",
+      "type": "boolean"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/PolicyEvidence"
+      },
+      "maxItems": 3,
+      "title": "Evidence",
+      "type": "array"
+    },
+    "response_text": {
+      "maxLength": 1600,
+      "minLength": 1,
+      "title": "Response Text",
+      "type": "string"
+    },
+    "retrieval": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RetrievalTrace"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "sequence": {
+      "minimum": 1,
+      "title": "Sequence",
+      "type": "integer"
+    },
+    "state": {
+      "enum": [
+        "READY",
+        "COLLECTING_NAME",
+        "COLLECTING_CALLBACK",
+        "COLLECTING_DOB",
+        "COLLECTING_PATIENT_ID",
+        "COLLECTING_DATE",
+        "COLLECTING_TIME",
+        "CHOOSING_HISTORY",
+        "AWAITING_PATIENT_CONSENT",
+        "AWAITING_CONFIRMATION",
+        "CORRECTING",
+        "OFFERING_HANDOFF",
+        "HANDOFF",
+        "COMPLETE",
+        "ESCALATED",
+        "ERROR"
+      ],
+      "title": "State",
+      "type": "string"
+    },
+    "template_id": {
+      "maxLength": 80,
+      "minLength": 1,
+      "title": "Template Id",
+      "type": "string"
+    },
+    "trace": {
+      "$ref": "#/$defs/DialogueTrace"
+    },
+    "turn_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "title": "Turn Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "contract_version",
+    "call_id",
+    "turn_id",
+    "sequence",
+    "state",
+    "action",
+    "template_id",
+    "response_text",
+    "durable",
+    "trace"
+  ],
+  "title": "DialogueReply",
+  "type": "object"
+}

@@ -1,0 +1,16 @@
+name: caregate-restore
+services:
+  mysql:
+    image: mysql:8.4.8
+    environment:
+      MYSQL_ROOT_PASSWORD: caregate_isolated_restore_only
+      MYSQL_DATABASE: caregate_restore_test
+    # No published ports, no shared demo volume, and no connection to the demo network.
+    tmpfs:
+      - /var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_ROOT_PASSWORD mysql -uroot -e 'SELECT 1'"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+      start_period: 15s

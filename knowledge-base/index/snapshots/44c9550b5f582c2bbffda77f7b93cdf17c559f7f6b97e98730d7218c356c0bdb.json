@@ -1,0 +1,53 @@
+{
+  "schema_version": "0.4.0",
+  "index_version": "bm25-0.4.0",
+  "surgery_id": "clinic_001",
+  "snapshot_id": "44c9550b5f582c2bbffda77f7b93cdf17c559f7f6b97e98730d7218c356c0bdb",
+  "chunks": [
+    {
+      "chunk_id": "26ab9a15738d58dee79f5a556bbeff6018121ed2580e5531b9be40a9f19324b3",
+      "document_id": "maple-demo-handbook",
+      "version": "0.1.1",
+      "section_id": "prescriptions",
+      "title": "Repeat prescription procedure",
+      "text": "For a synthetic repeat prescription request, say you want a repeat prescription, provide a fictional name starting with 'Demo ' and a callback ID such as DEMO-LOCAL001, then review the summary and explicitly confirm it. In backend mode, confirmed requests are saved locally for simulated staff review; wait for the demo's saved confirmation before treating a request as submitted. Offline mode keeps the exercise in memory only; nothing is sent to staff or saved to the database. Neither mode contacts real staff, sends notifications or guarantees a response or follow-up. No medicine is ordered or changed in this demo, and no prescription approval or processing time is promised.",
+      "content_hash": "7dabd0ac5283ec79098c1530d1b164d2bcda4590cc209593ed5510278d8702e7"
+    },
+    {
+      "chunk_id": "2840428355d2ddde64bc41d621077c808caea8961e81a6e4b4f6d1c00b0fec80",
+      "document_id": "maple-demo-handbook",
+      "version": "0.1.1",
+      "section_id": "hours",
+      "title": "Opening hours and opening times",
+      "text": "Maple Demo Practice's regular weekday opening hours are Monday to Friday, 08:00 to 18:00. All opening times are UK local time (Europe/London). Weekend and bank holiday opening hours are unspecified in this synthetic handbook; neither opening nor closure on those days is established.",
+      "content_hash": "a76517fa18810102def0837ae05b3d4e48830fa471ba3dc46770cb5bf5bb1126"
+    },
+    {
+      "chunk_id": "6d9a9388f45ec3247fd29e1e9cf5d50b7a40d6a08ee6299f68ea31ed51d662d0",
+      "document_id": "maple-demo-handbook",
+      "version": "0.1.1",
+      "section_id": "cancellations",
+      "title": "Cancellation procedure",
+      "text": "For a synthetic cancellation request, say you want to cancel an appointment, provide a fictional name starting with 'Demo ' and a callback ID such as DEMO-LOCAL001, then review the summary and explicitly confirm it. In backend mode, confirmed requests are saved locally for simulated staff review; wait for the demo's saved confirmation before treating a request as submitted. Offline mode keeps the exercise in memory only; nothing is sent to staff or saved to the database. Neither mode contacts real staff, sends notifications or guarantees a response or follow-up. Recording this request does not cancel an actual appointment.",
+      "content_hash": "510b15305bf0a650886b70fc9fa3151f349cc5ca8a5f81513da0e9e998506495"
+    },
+    {
+      "chunk_id": "8b633b38cfad66c0fbcf553965e6654a249b2b7cce30fbcd9cd938e8b9e1fcce",
+      "document_id": "maple-demo-handbook",
+      "version": "0.1.1",
+      "section_id": "blood-tests",
+      "title": "Blood test requests",
+      "text": "For a synthetic blood test request, say you want a blood test, provide a fictional name starting with 'Demo ' and a callback ID such as DEMO-LOCAL001, then review the summary and explicitly confirm it. A preferred weekday is optional. In backend mode, confirmed requests are saved locally for simulated staff review; wait for the demo's saved confirmation before treating a request as submitted. Offline mode keeps the exercise in memory only; nothing is sent to staff or saved to the database. Neither mode contacts real staff, sends notifications or guarantees a response or follow-up. This demo does not determine clinical eligibility or schedule a blood test.",
+      "content_hash": "17ca6fea1ff88686aef9370c711510a5f39546f61eea08a2d50483b3a5aee9d4"
+    },
+    {
+      "chunk_id": "db26811b34a9b209301144426a5713687132099cfbf19ccb02ed72cf7865a97c",
+      "document_id": "maple-demo-handbook",
+      "version": "0.1.1",
+      "section_id": "appointments",
+      "title": "Appointment requests",
+      "text": "For a synthetic appointment request, say you want an appointment, provide a fictional name starting with 'Demo ' and a callback ID such as DEMO-LOCAL001, then review the summary and explicitly confirm it. A preferred weekday is optional and does not confirm availability. In backend mode, confirmed requests are saved locally for simulated staff review; wait for the demo's saved confirmation before treating a request as submitted. Offline mode keeps the exercise in memory only; nothing is sent to staff or saved to the database. Neither mode contacts real staff, sends notifications or guarantees a response or follow-up. This demo does not book an appointment.",
+      "content_hash": "a29527c2fcced149a435587ec5f1f22870878dca8bb104105e7395fecebb0adb"
+    }
+  ]
+}

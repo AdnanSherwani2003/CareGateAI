@@ -1,0 +1,1165 @@
+{
+  "$defs": {
+    "ConversationMemory": {
+      "additionalProperties": false,
+      "properties": {
+        "call_id": {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Call Id",
+          "type": "string"
+        },
+        "demo_kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "patients",
+                "doctors",
+                "slots"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Demo Kind"
+        },
+        "messages": {
+          "items": {
+            "$ref": "#/$defs/ConversationMessage"
+          },
+          "maxItems": 8,
+          "title": "Messages",
+          "type": "array"
+        },
+        "policy_topic": {
+          "anyOf": [
+            {
+              "enum": [
+                "hours",
+                "appointments",
+                "blood-tests",
+                "prescriptions",
+                "cancellations"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Policy Topic"
+        },
+        "surgery_id": {
+          "pattern": "^clinic_[0-9]{3}$",
+          "title": "Surgery Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "surgery_id",
+        "call_id",
+        "messages",
+        "policy_topic",
+        "demo_kind"
+      ],
+      "title": "ConversationMemory",
+      "type": "object"
+    },
+    "ConversationMessage": {
+      "additionalProperties": false,
+      "properties": {
+        "content": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Content",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "user",
+            "assistant"
+          ],
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "content"
+      ],
+      "title": "ConversationMessage",
+      "type": "object"
+    },
+    "DialogueReply": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "enum": [
+            "ASK",
+            "CONFIRM",
+            "RECORDED",
+            "ANSWER",
+            "OFFER_HANDOFF",
+            "HANDOFF",
+            "STOP",
+            "COMPLETE",
+            "ERROR"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "call_id": {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Call Id",
+          "type": "string"
+        },
+        "contract_version": {
+          "enum": [
+            "0.3.0",
+            "0.4.0",
+            "0.8.0",
+            "0.9.0"
+          ],
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "durable": {
+          "title": "Durable",
+          "type": "boolean"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/PolicyEvidence"
+          },
+          "maxItems": 3,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "response_text": {
+          "maxLength": 1600,
+          "minLength": 1,
+          "title": "Response Text",
+          "type": "string"
+        },
+        "retrieval": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RetrievalTrace"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "sequence": {
+          "minimum": 1,
+          "title": "Sequence",
+          "type": "integer"
+        },
+        "state": {
+          "enum": [
+            "READY",
+            "COLLECTING_NAME",
+            "COLLECTING_CALLBACK",
+            "COLLECTING_DOB",
+            "COLLECTING_PATIENT_ID",
+            "COLLECTING_DATE",
+            "COLLECTING_TIME",
+            "CHOOSING_HISTORY",
+            "AWAITING_PATIENT_CONSENT",
+            "AWAITING_CONFIRMATION",
+            "CORRECTING",
+            "OFFERING_HANDOFF",
+            "HANDOFF",
+            "COMPLETE",
+            "ESCALATED",
+            "ERROR"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "template_id": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Template Id",
+          "type": "string"
+        },
+        "trace": {
+          "$ref": "#/$defs/DialogueTrace"
+        },
+        "turn_id": {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Turn Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "contract_version",
+        "call_id",
+        "turn_id",
+        "sequence",
+        "state",
+        "action",
+        "template_id",
+        "response_text",
+        "durable",
+        "trace"
+      ],
+      "title": "DialogueReply",
+      "type": "object"
+    },
+    "DialogueSnapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "active_request_id": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Active Request Id"
+        },
+        "completed_ids": {
+          "items": {
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+            "type": "string"
+          },
+          "maxItems": 8,
+          "title": "Completed Ids",
+          "type": "array"
+        },
+        "conversation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ConversationMemory"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "handoff_requested": {
+          "title": "Handoff Requested",
+          "type": "boolean"
+        },
+        "input_hash": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Input Hash",
+          "type": "string"
+        },
+        "last_reply": {
+          "$ref": "#/$defs/DialogueReply"
+        },
+        "last_sequence": {
+          "minimum": 1,
+          "title": "Last Sequence",
+          "type": "integer"
+        },
+        "last_turn_id": {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Last Turn Id",
+          "type": "string"
+        },
+        "patient_context": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PatientContext"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "policy_pin": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PolicyPin"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "queue": {
+          "items": {
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+            "type": "string"
+          },
+          "maxItems": 8,
+          "title": "Queue",
+          "type": "array"
+        },
+        "schema_version": {
+          "enum": [
+            "0.3.0",
+            "0.4.0",
+            "0.8.0",
+            "0.9.0"
+          ],
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "shared_fields": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DraftFields"
+            },
+            {
+              "$ref": "#/$defs/PatientFields"
+            }
+          ],
+          "title": "Shared Fields"
+        },
+        "state": {
+          "enum": [
+            "READY",
+            "COLLECTING_NAME",
+            "COLLECTING_CALLBACK",
+            "COLLECTING_DOB",
+            "COLLECTING_PATIENT_ID",
+            "COLLECTING_DATE",
+            "COLLECTING_TIME",
+            "CHOOSING_HISTORY",
+            "AWAITING_PATIENT_CONSENT",
+            "AWAITING_CONFIRMATION",
+            "CORRECTING",
+            "OFFERING_HANDOFF",
+            "HANDOFF",
+            "COMPLETE",
+            "ESCALATED",
+            "ERROR"
+          ],
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "state",
+        "queue",
+        "active_request_id",
+        "completed_ids",
+        "shared_fields",
+        "handoff_requested",
+        "last_turn_id",
+        "last_sequence",
+        "input_hash",
+        "last_reply"
+      ],
+      "title": "DialogueSnapshot",
+      "type": "object"
+    },
+    "DialogueTrace": {
+      "additionalProperties": false,
+      "properties": {
+        "prompt_version": {
+          "enum": [
+            "admin-proposal-0.3.0",
+            "admin-proposal-0.4.0",
+            "conversation-plan-0.8.0",
+            "patient-plan-0.9.0"
+          ],
+          "title": "Prompt Version",
+          "type": "string"
+        },
+        "provider_called": {
+          "title": "Provider Called",
+          "type": "boolean"
+        },
+        "provider_id": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Provider Id",
+          "type": "string"
+        },
+        "rule_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Rule Ids",
+          "type": "array"
+        },
+        "safety_route": {
+          "enum": [
+            "ROUTINE",
+            "EMERGENCY",
+            "URGENT",
+            "UNCERTAIN",
+            "ADVICE",
+            "INJECTION"
+          ],
+          "title": "Safety Route",
+          "type": "string"
+        },
+        "safety_version": {
+          "const": "synthetic-rules-0.3.0",
+          "title": "Safety Version",
+          "type": "string"
+        },
+        "validator_version": {
+          "enum": [
+            "template-guard-0.3.0",
+            "template-guard-0.4.0",
+            "template-guard-0.8.0",
+            "template-guard-0.9.0"
+          ],
+          "title": "Validator Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "safety_version",
+        "prompt_version",
+        "validator_version",
+        "provider_id",
+        "provider_called",
+        "safety_route",
+        "rule_ids"
+      ],
+      "title": "DialogueTrace",
+      "type": "object"
+    },
+    "DraftFields": {
+      "additionalProperties": false,
+      "properties": {
+        "callback_id": {
+          "anyOf": [
+            {
+              "maxLength": 29,
+              "minLength": 9,
+              "pattern": "^DEMO-[A-Z0-9]{4,24}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Callback Id"
+        },
+        "patient_name": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "minLength": 6,
+              "pattern": "^Demo [A-Za-z .'-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Patient Name"
+        },
+        "preferred_day": {
+          "anyOf": [
+            {
+              "maxLength": 40,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Preferred Day"
+        }
+      },
+      "required": [
+        "patient_name",
+        "callback_id",
+        "preferred_day"
+      ],
+      "title": "DraftFields",
+      "type": "object"
+    },
+    "PatientAppointment": {
+      "additionalProperties": false,
+      "properties": {
+        "appointment_id": {
+          "maxLength": 32,
+          "title": "Appointment Id",
+          "type": "string"
+        },
+        "date": {
+          "title": "Date",
+          "type": "string"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 160,
+          "title": "Reason",
+          "type": "string"
+        },
+        "status": {
+          "title": "Status",
+          "type": "string"
+        },
+        "time": {
+          "title": "Time",
+          "type": "string"
+        }
+      },
+      "required": [
+        "appointment_id",
+        "kind",
+        "date",
+        "time",
+        "reason",
+        "status"
+      ],
+      "title": "PatientAppointment",
+      "type": "object"
+    },
+    "PatientContext": {
+      "additionalProperties": false,
+      "properties": {
+        "generated_patient": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PatientFields"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "lookup": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PatientLookupAck"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "lookup_fingerprint": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lookup Fingerprint"
+        },
+        "new_patient_consent": {
+          "default": false,
+          "title": "New Patient Consent",
+          "type": "boolean"
+        }
+      },
+      "title": "PatientContext",
+      "type": "object"
+    },
+    "PatientFields": {
+      "additionalProperties": false,
+      "properties": {
+        "additional_info": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Additional Info"
+        },
+        "appointment_id": {
+          "anyOf": [
+            {
+              "pattern": "^DEMO-A[A-Z0-9]{4,24}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Appointment Id"
+        },
+        "callback_id": {
+          "anyOf": [
+            {
+              "maxLength": 29,
+              "minLength": 9,
+              "pattern": "^DEMO-[A-Z0-9]{4,24}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Callback Id"
+        },
+        "date_of_birth": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Date Of Birth"
+        },
+        "patient_id": {
+          "anyOf": [
+            {
+              "pattern": "^DEMO-P[A-Z0-9]{4,24}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Patient Id"
+        },
+        "patient_name": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "minLength": 6,
+              "pattern": "^Demo [A-Za-z .'-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Patient Name"
+        },
+        "preferred_date": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Preferred Date"
+        },
+        "preferred_day": {
+          "anyOf": [
+            {
+              "maxLength": 40,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Preferred Day"
+        },
+        "preferred_time": {
+          "anyOf": [
+            {
+              "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Preferred Time"
+        },
+        "prescription_id": {
+          "anyOf": [
+            {
+              "pattern": "^DEMO-RX[A-Z0-9]{4,24}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prescription Id"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "maxLength": 160,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        }
+      },
+      "required": [
+        "patient_name",
+        "callback_id",
+        "preferred_day"
+      ],
+      "title": "PatientFields",
+      "type": "object"
+    },
+    "PatientLookupAck": {
+      "additionalProperties": false,
+      "properties": {
+        "call_id": {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Call Id",
+          "type": "string"
+        },
+        "generation_id": {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Generation Id",
+          "type": "string"
+        },
+        "lookup_id": {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Lookup Id",
+          "type": "string"
+        },
+        "patient": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PatientProfile"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "surgery_id": {
+          "pattern": "^clinic_[0-9]{3}$",
+          "title": "Surgery Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "call_id",
+        "surgery_id",
+        "generation_id",
+        "lookup_id",
+        "patient"
+      ],
+      "title": "PatientLookupAck",
+      "type": "object"
+    },
+    "PatientProfile": {
+      "additionalProperties": false,
+      "properties": {
+        "allergies": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 10,
+          "title": "Allergies",
+          "type": "array"
+        },
+        "appointments": {
+          "items": {
+            "$ref": "#/$defs/PatientAppointment"
+          },
+          "maxItems": 10,
+          "title": "Appointments",
+          "type": "array"
+        },
+        "callback_id": {
+          "title": "Callback Id",
+          "type": "string"
+        },
+        "date_of_birth": {
+          "title": "Date Of Birth",
+          "type": "string"
+        },
+        "full_name": {
+          "maxLength": 80,
+          "minLength": 6,
+          "title": "Full Name",
+          "type": "string"
+        },
+        "medical_history": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 10,
+          "title": "Medical History",
+          "type": "array"
+        },
+        "patient_id": {
+          "pattern": "^DEMO-P[A-Z0-9]{4,24}$",
+          "title": "Patient Id",
+          "type": "string"
+        },
+        "prescriptions": {
+          "items": {
+            "$ref": "#/$defs/PrescriptionHistory"
+          },
+          "maxItems": 5,
+          "title": "Prescriptions",
+          "type": "array"
+        },
+        "surgery_id": {
+          "pattern": "^clinic_[0-9]{3}$",
+          "title": "Surgery Id",
+          "type": "string"
+        },
+        "synthetic_only": {
+          "const": true,
+          "title": "Synthetic Only",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "surgery_id",
+        "synthetic_only",
+        "patient_id",
+        "full_name",
+        "date_of_birth",
+        "callback_id",
+        "medical_history",
+        "allergies",
+        "appointments",
+        "prescriptions"
+      ],
+      "title": "PatientProfile",
+      "type": "object"
+    },
+    "PolicyEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "chunk_id": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Chunk Id",
+          "type": "string"
+        },
+        "content_hash": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Content Hash",
+          "type": "string"
+        },
+        "document_id": {
+          "pattern": "^[a-z][a-z0-9_-]{0,79}$",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "passage": {
+          "maxLength": 800,
+          "minLength": 1,
+          "title": "Passage",
+          "type": "string"
+        },
+        "section_id": {
+          "pattern": "^[a-z][a-z0-9_-]{0,79}$",
+          "title": "Section Id",
+          "type": "string"
+        },
+        "snapshot_id": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Snapshot Id",
+          "type": "string"
+        },
+        "surgery_id": {
+          "pattern": "^clinic_[0-9]{3}$",
+          "title": "Surgery Id",
+          "type": "string"
+        },
+        "version": {
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "surgery_id",
+        "document_id",
+        "version",
+        "section_id",
+        "snapshot_id",
+        "chunk_id",
+        "content_hash",
+        "passage"
+      ],
+      "title": "PolicyEvidence",
+      "type": "object"
+    },
+    "PolicyPin": {
+      "additionalProperties": false,
+      "properties": {
+        "index_version": {
+          "const": "bm25-0.4.0",
+          "title": "Index Version",
+          "type": "string"
+        },
+        "snapshot_id": {
+          "maxLength": 64,
+          "minLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Snapshot Id",
+          "type": "string"
+        },
+        "surgery_id": {
+          "pattern": "^clinic_[0-9]{3}$",
+          "title": "Surgery Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "surgery_id",
+        "snapshot_id",
+        "index_version"
+      ],
+      "title": "PolicyPin",
+      "type": "object"
+    },
+    "PrescriptionHistory": {
+      "additionalProperties": false,
+      "properties": {
+        "historical_directions": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Historical Directions",
+          "type": "string"
+        },
+        "medication_label": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Medication Label",
+          "type": "string"
+        },
+        "prescription_id": {
+          "maxLength": 32,
+          "title": "Prescription Id",
+          "type": "string"
+        },
+        "recorded_on": {
+          "title": "Recorded On",
+          "type": "string"
+        }
+      },
+      "required": [
+        "prescription_id",
+        "medication_label",
+        "historical_directions",
+        "recorded_on"
+      ],
+      "title": "PrescriptionHistory",
+      "type": "object"
+    },
+    "RetrievalTrace": {
+      "additionalProperties": false,
+      "properties": {
+        "candidate_count": {
+          "maximum": 3,
+          "minimum": 0,
+          "title": "Candidate Count",
+          "type": "integer"
+        },
+        "elapsed_ms": {
+          "minimum": 0,
+          "title": "Elapsed Ms",
+          "type": "number"
+        },
+        "embedding_model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Embedding Model"
+        },
+        "index_version": {
+          "const": "bm25-0.4.0",
+          "title": "Index Version",
+          "type": "string"
+        },
+        "outcome": {
+          "enum": [
+            "ANSWER",
+            "DISABLED",
+            "UNAVAILABLE",
+            "NO_SUPPORT",
+            "CONFLICT",
+            "INVALID_EVIDENCE"
+          ],
+          "title": "Outcome",
+          "type": "string"
+        },
+        "query_coverage": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Query Coverage",
+          "type": "number"
+        },
+        "ranking": {
+          "default": "bm25",
+          "enum": [
+            "bm25",
+            "hybrid-rrf"
+          ],
+          "title": "Ranking",
+          "type": "string"
+        },
+        "rrf_score": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rrf Score"
+        },
+        "semantic_score": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": -1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Semantic Score"
+        },
+        "snapshot_id": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "minLength": 64,
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Snapshot Id"
+        },
+        "top_score": {
+          "minimum": 0,
+          "title": "Top Score",
+          "type": "number"
+        },
+        "version": {
+          "const": "0.4.0",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "version",
+        "index_version",
+        "snapshot_id",
+        "outcome",
+        "candidate_count",
+        "top_score",
+        "query_coverage",
+        "elapsed_ms"
+      ],
+      "title": "RetrievalTrace",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "call_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "title": "Call Id",
+      "type": "string"
+    },
+    "dialogue_state": {
+      "$ref": "#/$defs/DialogueSnapshot"
+    },
+    "escalation_locked": {
+      "title": "Escalation Locked",
+      "type": "boolean"
+    },
+    "generation_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "title": "Generation Id",
+      "type": "string"
+    },
+    "recovery_consent": {
+      "title": "Recovery Consent",
+      "type": "boolean"
+    },
+    "revision": {
+      "maximum": 2147483646,
+      "minimum": 0,
+      "title": "Revision",
+      "type": "integer"
+    },
+    "status": {
+      "enum": [
+        "ACTIVE",
+        "DROPPED",
+        "ENDED"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "surgery_id": {
+      "pattern": "^clinic_[0-9]{3}$",
+      "title": "Surgery Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "call_id",
+    "surgery_id",
+    "revision",
+    "generation_id",
+    "status",
+    "escalation_locked",
+    "recovery_consent",
+    "dialogue_state"
+  ],
+  "title": "DialogueAck",
+  "type": "object"
+}

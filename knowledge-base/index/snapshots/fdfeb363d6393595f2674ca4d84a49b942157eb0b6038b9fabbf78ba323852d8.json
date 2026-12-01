@@ -1,0 +1,53 @@
+{
+  "schema_version": "0.4.0",
+  "index_version": "bm25-0.4.0",
+  "surgery_id": "clinic_002",
+  "snapshot_id": "fdfeb363d6393595f2674ca4d84a49b942157eb0b6038b9fabbf78ba323852d8",
+  "chunks": [
+    {
+      "chunk_id": "53b4b37317821764b14e5aab7147b2e166017edbf5cffad97da5f2fd100666a3",
+      "document_id": "willow-demo-handbook",
+      "version": "0.1.1",
+      "section_id": "prescriptions",
+      "title": "Repeat prescription procedure",
+      "text": "For a synthetic repeat prescription request, say you want a repeat prescription, provide a fictional name starting with 'Demo ' and a callback ID such as DEMO-LOCAL001, then review the summary and explicitly confirm it. In backend mode, confirmed requests are saved locally for simulated staff review; wait for the demo's saved confirmation before treating a request as submitted. Offline mode keeps the exercise in memory only; nothing is sent to staff or saved to the database. Neither mode contacts real staff, sends notifications or guarantees a response or follow-up. No medicine is ordered or changed in this demo, and no prescription approval or processing time is promised.",
+      "content_hash": "7dabd0ac5283ec79098c1530d1b164d2bcda4590cc209593ed5510278d8702e7"
+    },
+    {
+      "chunk_id": "65aba856034c037def2863b2d2f26880149c5b94427ac4de4729800a620a2f7e",
+      "document_id": "willow-demo-handbook",
+      "version": "0.1.1",
+      "section_id": "hours",
+      "title": "Opening hours and opening times",
+      "text": "Willow Demo Practice's regular weekday opening hours are Monday to Friday, 09:00 to 17:00. All opening times are UK local time (Europe/London). Weekend and bank holiday opening hours are unspecified in this synthetic handbook; neither opening nor closure on those days is established.",
+      "content_hash": "e09f8b9fc98da427247e44a618fefe22b39d6e51147ffd38524326c356d16259"
+    },
+    {
+      "chunk_id": "82a7c4ad47336edebbfe806b6ff838b2ae89c2ca72f800c606217622af48a6cb",
+      "document_id": "willow-demo-handbook",
+      "version": "0.1.1",
+      "section_id": "cancellations",
+      "title": "Cancellation procedure",
+      "text": "For a synthetic cancellation request, say you want to cancel an appointment, provide a fictional name starting with 'Demo ' and a callback ID such as DEMO-LOCAL001, then review the summary and explicitly confirm it. In backend mode, confirmed requests are saved locally for simulated staff review; wait for the demo's saved confirmation before treating a request as submitted. Offline mode keeps the exercise in memory only; nothing is sent to staff or saved to the database. Neither mode contacts real staff, sends notifications or guarantees a response or follow-up. Recording this request does not cancel an actual appointment.",
+      "content_hash": "510b15305bf0a650886b70fc9fa3151f349cc5ca8a5f81513da0e9e998506495"
+    },
+    {
+      "chunk_id": "e27b5205f0d929553fa140e091886a1ab209360308b0394ffb8a27775a3c5c39",
+      "document_id": "willow-demo-handbook",
+      "version": "0.1.1",
+      "section_id": "appointments",
+      "title": "Appointment requests",
+      "text": "For a synthetic appointment request, say you want an appointment, provide a fictional name starting with 'Demo ' and a callback ID such as DEMO-LOCAL001, then review the summary and explicitly confirm it. A preferred weekday is optional and does not confirm availability. In backend mode, confirmed requests are saved locally for simulated staff review; wait for the demo's saved confirmation before treating a request as submitted. Offline mode keeps the exercise in memory only; nothing is sent to staff or saved to the database. Neither mode contacts real staff, sends notifications or guarantees a response or follow-up. This demo does not book an appointment.",
+      "content_hash": "a29527c2fcced149a435587ec5f1f22870878dca8bb104105e7395fecebb0adb"
+    },
+    {
+      "chunk_id": "f7fe35ff92be1d0bc3502a51d6adf064736a635a253f7a90aafd994a7f1ab3e0",
+      "document_id": "willow-demo-handbook",
+      "version": "0.1.1",
+      "section_id": "blood-tests",
+      "title": "Blood test requests",
+      "text": "For a synthetic blood test request, say you want a blood test, provide a fictional name starting with 'Demo ' and a callback ID such as DEMO-LOCAL001, then review the summary and explicitly confirm it. A preferred weekday is optional. In backend mode, confirmed requests are saved locally for simulated staff review; wait for the demo's saved confirmation before treating a request as submitted. Offline mode keeps the exercise in memory only; nothing is sent to staff or saved to the database. Neither mode contacts real staff, sends notifications or guarantees a response or follow-up. This demo does not determine clinical eligibility or schedule a blood test.",
+      "content_hash": "17ca6fea1ff88686aef9370c711510a5f39546f61eea08a2d50483b3a5aee9d4"
+    }
+  ]
+}

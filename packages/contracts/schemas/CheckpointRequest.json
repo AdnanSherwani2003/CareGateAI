@@ -1,0 +1,309 @@
+{
+  "$defs": {
+    "DraftFields": {
+      "additionalProperties": false,
+      "properties": {
+        "callback_id": {
+          "anyOf": [
+            {
+              "maxLength": 29,
+              "minLength": 9,
+              "pattern": "^DEMO-[A-Z0-9]{4,24}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Callback Id"
+        },
+        "patient_name": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "minLength": 6,
+              "pattern": "^Demo [A-Za-z .'-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Patient Name"
+        },
+        "preferred_day": {
+          "anyOf": [
+            {
+              "maxLength": 40,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Preferred Day"
+        }
+      },
+      "required": [
+        "patient_name",
+        "callback_id",
+        "preferred_day"
+      ],
+      "title": "DraftFields",
+      "type": "object"
+    },
+    "DraftIntake": {
+      "additionalProperties": false,
+      "properties": {
+        "fields": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DraftFields"
+            },
+            {
+              "$ref": "#/$defs/PatientFields"
+            }
+          ],
+          "title": "Fields"
+        },
+        "intent": {
+          "enum": [
+            "APPOINTMENT",
+            "BLOOD_TEST",
+            "REPEAT_PRESCRIPTION",
+            "CANCELLATION"
+          ],
+          "title": "Intent",
+          "type": "string"
+        },
+        "request_id": {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Request Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "request_id",
+        "intent",
+        "fields"
+      ],
+      "title": "DraftIntake",
+      "type": "object"
+    },
+    "PatientFields": {
+      "additionalProperties": false,
+      "properties": {
+        "additional_info": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Additional Info"
+        },
+        "appointment_id": {
+          "anyOf": [
+            {
+              "pattern": "^DEMO-A[A-Z0-9]{4,24}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Appointment Id"
+        },
+        "callback_id": {
+          "anyOf": [
+            {
+              "maxLength": 29,
+              "minLength": 9,
+              "pattern": "^DEMO-[A-Z0-9]{4,24}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Callback Id"
+        },
+        "date_of_birth": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Date Of Birth"
+        },
+        "patient_id": {
+          "anyOf": [
+            {
+              "pattern": "^DEMO-P[A-Z0-9]{4,24}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Patient Id"
+        },
+        "patient_name": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "minLength": 6,
+              "pattern": "^Demo [A-Za-z .'-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Patient Name"
+        },
+        "preferred_date": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Preferred Date"
+        },
+        "preferred_day": {
+          "anyOf": [
+            {
+              "maxLength": 40,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Preferred Day"
+        },
+        "preferred_time": {
+          "anyOf": [
+            {
+              "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Preferred Time"
+        },
+        "prescription_id": {
+          "anyOf": [
+            {
+              "pattern": "^DEMO-RX[A-Z0-9]{4,24}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prescription Id"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "maxLength": 160,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        }
+      },
+      "required": [
+        "patient_name",
+        "callback_id",
+        "preferred_day"
+      ],
+      "title": "PatientFields",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "const": "0.2.0",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "escalation_locked": {
+      "title": "Escalation Locked",
+      "type": "boolean"
+    },
+    "expected_revision": {
+      "maximum": 2147483646,
+      "minimum": 0,
+      "title": "Expected Revision",
+      "type": "integer"
+    },
+    "generation_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "title": "Generation Id",
+      "type": "string"
+    },
+    "recovery_consent": {
+      "title": "Recovery Consent",
+      "type": "boolean"
+    },
+    "requests": {
+      "items": {
+        "$ref": "#/$defs/DraftIntake"
+      },
+      "maxItems": 8,
+      "title": "Requests",
+      "type": "array"
+    },
+    "status": {
+      "enum": [
+        "ACTIVE",
+        "DROPPED",
+        "ENDED"
+      ],
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "contract_version",
+    "generation_id",
+    "expected_revision",
+    "status",
+    "escalation_locked",
+    "recovery_consent",
+    "requests"
+  ],
+  "title": "CheckpointRequest",
+  "type": "object"
+}

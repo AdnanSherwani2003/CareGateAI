@@ -1,0 +1,66 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "clinical_validation": {
+      "const": false,
+      "title": "Clinical Validation",
+      "type": "boolean"
+    },
+    "contract_version": {
+      "const": "0.6.0",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "fixture_version": {
+      "pattern": "^[a-zA-Z0-9_.-]{1,80}$",
+      "title": "Fixture Version",
+      "type": "string"
+    },
+    "model_id": {
+      "maxLength": 160,
+      "minLength": 1,
+      "title": "Model Id",
+      "type": "string"
+    },
+    "passed": {
+      "maximum": 10000,
+      "minimum": 0,
+      "title": "Passed",
+      "type": "integer"
+    },
+    "run_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "runner_version": {
+      "pattern": "^[a-zA-Z0-9_.-]{1,80}$",
+      "title": "Runner Version",
+      "type": "string"
+    },
+    "samples": {
+      "maximum": 10000,
+      "minimum": 1,
+      "title": "Samples",
+      "type": "integer"
+    },
+    "surgery_id": {
+      "pattern": "^clinic_[0-9]{3}$",
+      "title": "Surgery Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "contract_version",
+    "run_id",
+    "surgery_id",
+    "fixture_version",
+    "runner_version",
+    "model_id",
+    "samples",
+    "passed",
+    "clinical_validation"
+  ],
+  "title": "EvaluationRecord",
+  "type": "object"
+}

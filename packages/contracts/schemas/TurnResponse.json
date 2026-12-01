@@ -1,0 +1,114 @@
+{
+  "$defs": {
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "document_id": {
+          "pattern": "^[a-z][a-z0-9_-]{0,79}$",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "section_id": {
+          "pattern": "^[a-z][a-z0-9_-]{0,79}$",
+          "title": "Section Id",
+          "type": "string"
+        },
+        "surgery_id": {
+          "pattern": "^clinic_[0-9]{3}$",
+          "title": "Surgery Id",
+          "type": "string"
+        },
+        "version": {
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "surgery_id",
+        "document_id",
+        "version",
+        "section_id"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "action": {
+      "enum": [
+        "ANSWER",
+        "REQUEST_DETAILS",
+        "STAFF_REVIEW",
+        "ESCALATE"
+      ],
+      "title": "Action",
+      "type": "string"
+    },
+    "call_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "title": "Call Id",
+      "type": "string"
+    },
+    "contract_version": {
+      "const": "0.1.0",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/Evidence"
+      },
+      "maxItems": 5,
+      "title": "Evidence",
+      "type": "array"
+    },
+    "generation_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "title": "Generation Id",
+      "type": "string"
+    },
+    "intent": {
+      "enum": [
+        "OPENING_HOURS",
+        "APPOINTMENT",
+        "BLOOD_TEST",
+        "REPEAT_PRESCRIPTION",
+        "CANCELLATION",
+        "UNKNOWN"
+      ],
+      "title": "Intent",
+      "type": "string"
+    },
+    "response_text": {
+      "maxLength": 1000,
+      "minLength": 1,
+      "title": "Response Text",
+      "type": "string"
+    },
+    "surgery_id": {
+      "pattern": "^clinic_[0-9]{3}$",
+      "title": "Surgery Id",
+      "type": "string"
+    },
+    "turn_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "title": "Turn Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "contract_version",
+    "call_id",
+    "turn_id",
+    "generation_id",
+    "surgery_id",
+    "action",
+    "intent",
+    "response_text",
+    "evidence"
+  ],
+  "title": "TurnResponse",
+  "type": "object"
+}

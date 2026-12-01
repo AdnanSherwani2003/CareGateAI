@@ -1,0 +1,5 @@
+extend = "services/ai-agent/pyproject.toml"
+src = ["services/ai-agent/src"]
+
+[lint.isort]
+known-first-party = ["caregate_agent"]

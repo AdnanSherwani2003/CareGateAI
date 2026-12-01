@@ -1,0 +1,29 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "index_version": {
+      "const": "bm25-0.4.0",
+      "title": "Index Version",
+      "type": "string"
+    },
+    "snapshot_id": {
+      "maxLength": 64,
+      "minLength": 64,
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Snapshot Id",
+      "type": "string"
+    },
+    "surgery_id": {
+      "pattern": "^clinic_[0-9]{3}$",
+      "title": "Surgery Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "surgery_id",
+    "snapshot_id",
+    "index_version"
+  ],
+  "title": "PolicyPin",
+  "type": "object"
+}

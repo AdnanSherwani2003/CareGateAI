@@ -1,0 +1,7 @@
+I need an appointment and a repeat prescription
+Demo Alex
+DEMO-LOCAL001
+Change preferred day to Tuesday
+yes
+yes
+bye

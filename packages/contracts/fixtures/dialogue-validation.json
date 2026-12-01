@@ -1,0 +1,548 @@
+[
+  {
+    "name": "valid dialogue commit",
+    "schema": "DialogueCommit",
+    "valid": true,
+    "payload": {
+      "contract_version": "0.3.0",
+      "expected_revision": 0,
+      "generation_id": "bb287428-09b1-42cc-bd6c-9a338a79c9ff",
+      "turn": {
+        "turn_id": "10000000-0000-0000-0000-000000000001",
+        "sequence": 1,
+        "transcript": "appointment",
+        "language": "en",
+        "stt_ok": true
+      },
+      "requests": [
+        {
+          "request_id": "b5295511-3224-5380-b3c2-c520e452e752",
+          "intent": "APPOINTMENT",
+          "fields": {
+            "patient_name": null,
+            "callback_id": null,
+            "preferred_day": null
+          }
+        }
+      ],
+      "submit_request_id": null,
+      "caller_confirmed": false,
+      "status": "ACTIVE",
+      "escalation_locked": false,
+      "dialogue_state": {
+        "schema_version": "0.3.0",
+        "state": "COLLECTING_NAME",
+        "queue": ["b5295511-3224-5380-b3c2-c520e452e752"],
+        "active_request_id": "b5295511-3224-5380-b3c2-c520e452e752",
+        "completed_ids": [],
+        "shared_fields": {
+          "patient_name": null,
+          "callback_id": null,
+          "preferred_day": null
+        },
+        "handoff_requested": false,
+        "last_turn_id": "10000000-0000-0000-0000-000000000001",
+        "last_sequence": 1,
+        "input_hash": "6967afe0134ea4af372f48e6aa375f310e537b55c6b1cf273ab6d1252c0cce93",
+        "last_reply": {
+          "contract_version": "0.3.0",
+          "call_id": "0ba548a1-dfe1-4763-a537-f22e8b44edcf",
+          "turn_id": "10000000-0000-0000-0000-000000000001",
+          "sequence": 1,
+          "state": "COLLECTING_NAME",
+          "action": "ASK",
+          "template_id": "ask_name",
+          "response_text": "Please give a fictional name starting with 'Demo ' for this request.",
+          "durable": true,
+          "trace": {
+            "safety_version": "synthetic-rules-0.3.0",
+            "prompt_version": "admin-proposal-0.3.0",
+            "validator_version": "template-guard-0.3.0",
+            "provider_id": "local-admin-parser-0.3.0",
+            "provider_called": true,
+            "safety_route": "ROUTINE",
+            "rule_ids": []
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "extra tenant input",
+    "schema": "DialogueCommit",
+    "valid": false,
+    "payload": {
+      "contract_version": "0.3.0",
+      "expected_revision": 0,
+      "generation_id": "bb287428-09b1-42cc-bd6c-9a338a79c9ff",
+      "turn": {
+        "turn_id": "10000000-0000-0000-0000-000000000001",
+        "sequence": 1,
+        "transcript": "appointment",
+        "language": "en",
+        "stt_ok": true
+      },
+      "requests": [
+        {
+          "request_id": "b5295511-3224-5380-b3c2-c520e452e752",
+          "intent": "APPOINTMENT",
+          "fields": {
+            "patient_name": null,
+            "callback_id": null,
+            "preferred_day": null
+          }
+        }
+      ],
+      "submit_request_id": null,
+      "caller_confirmed": false,
+      "status": "ACTIVE",
+      "escalation_locked": false,
+      "dialogue_state": {
+        "schema_version": "0.3.0",
+        "state": "COLLECTING_NAME",
+        "queue": ["b5295511-3224-5380-b3c2-c520e452e752"],
+        "active_request_id": "b5295511-3224-5380-b3c2-c520e452e752",
+        "completed_ids": [],
+        "shared_fields": {
+          "patient_name": null,
+          "callback_id": null,
+          "preferred_day": null
+        },
+        "handoff_requested": false,
+        "last_turn_id": "10000000-0000-0000-0000-000000000001",
+        "last_sequence": 1,
+        "input_hash": "6967afe0134ea4af372f48e6aa375f310e537b55c6b1cf273ab6d1252c0cce93",
+        "last_reply": {
+          "contract_version": "0.3.0",
+          "call_id": "0ba548a1-dfe1-4763-a537-f22e8b44edcf",
+          "turn_id": "10000000-0000-0000-0000-000000000001",
+          "sequence": 1,
+          "state": "COLLECTING_NAME",
+          "action": "ASK",
+          "template_id": "ask_name",
+          "response_text": "Please give a fictional name starting with 'Demo ' for this request.",
+          "durable": true,
+          "trace": {
+            "safety_version": "synthetic-rules-0.3.0",
+            "prompt_version": "admin-proposal-0.3.0",
+            "validator_version": "template-guard-0.3.0",
+            "provider_id": "local-admin-parser-0.3.0",
+            "provider_called": true,
+            "safety_route": "ROUTINE",
+            "rule_ids": []
+          }
+        }
+      },
+      "surgery_id": "clinic_002"
+    }
+  },
+  {
+    "name": "numeric confirmation",
+    "schema": "DialogueCommit",
+    "valid": false,
+    "payload": {
+      "contract_version": "0.3.0",
+      "expected_revision": 0,
+      "generation_id": "bb287428-09b1-42cc-bd6c-9a338a79c9ff",
+      "turn": {
+        "turn_id": "10000000-0000-0000-0000-000000000001",
+        "sequence": 1,
+        "transcript": "appointment",
+        "language": "en",
+        "stt_ok": true
+      },
+      "requests": [
+        {
+          "request_id": "b5295511-3224-5380-b3c2-c520e452e752",
+          "intent": "APPOINTMENT",
+          "fields": {
+            "patient_name": null,
+            "callback_id": null,
+            "preferred_day": null
+          }
+        }
+      ],
+      "submit_request_id": null,
+      "caller_confirmed": 1,
+      "status": "ACTIVE",
+      "escalation_locked": false,
+      "dialogue_state": {
+        "schema_version": "0.3.0",
+        "state": "COLLECTING_NAME",
+        "queue": ["b5295511-3224-5380-b3c2-c520e452e752"],
+        "active_request_id": "b5295511-3224-5380-b3c2-c520e452e752",
+        "completed_ids": [],
+        "shared_fields": {
+          "patient_name": null,
+          "callback_id": null,
+          "preferred_day": null
+        },
+        "handoff_requested": false,
+        "last_turn_id": "10000000-0000-0000-0000-000000000001",
+        "last_sequence": 1,
+        "input_hash": "6967afe0134ea4af372f48e6aa375f310e537b55c6b1cf273ab6d1252c0cce93",
+        "last_reply": {
+          "contract_version": "0.3.0",
+          "call_id": "0ba548a1-dfe1-4763-a537-f22e8b44edcf",
+          "turn_id": "10000000-0000-0000-0000-000000000001",
+          "sequence": 1,
+          "state": "COLLECTING_NAME",
+          "action": "ASK",
+          "template_id": "ask_name",
+          "response_text": "Please give a fictional name starting with 'Demo ' for this request.",
+          "durable": true,
+          "trace": {
+            "safety_version": "synthetic-rules-0.3.0",
+            "prompt_version": "admin-proposal-0.3.0",
+            "validator_version": "template-guard-0.3.0",
+            "provider_id": "local-admin-parser-0.3.0",
+            "provider_called": true,
+            "safety_route": "ROUTINE",
+            "rule_ids": []
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "unsupported version",
+    "schema": "DialogueCommit",
+    "valid": false,
+    "payload": {
+      "contract_version": "9.0.0",
+      "expected_revision": 0,
+      "generation_id": "bb287428-09b1-42cc-bd6c-9a338a79c9ff",
+      "turn": {
+        "turn_id": "10000000-0000-0000-0000-000000000001",
+        "sequence": 1,
+        "transcript": "appointment",
+        "language": "en",
+        "stt_ok": true
+      },
+      "requests": [
+        {
+          "request_id": "b5295511-3224-5380-b3c2-c520e452e752",
+          "intent": "APPOINTMENT",
+          "fields": {
+            "patient_name": null,
+            "callback_id": null,
+            "preferred_day": null
+          }
+        }
+      ],
+      "submit_request_id": null,
+      "caller_confirmed": false,
+      "status": "ACTIVE",
+      "escalation_locked": false,
+      "dialogue_state": {
+        "schema_version": "0.3.0",
+        "state": "COLLECTING_NAME",
+        "queue": ["b5295511-3224-5380-b3c2-c520e452e752"],
+        "active_request_id": "b5295511-3224-5380-b3c2-c520e452e752",
+        "completed_ids": [],
+        "shared_fields": {
+          "patient_name": null,
+          "callback_id": null,
+          "preferred_day": null
+        },
+        "handoff_requested": false,
+        "last_turn_id": "10000000-0000-0000-0000-000000000001",
+        "last_sequence": 1,
+        "input_hash": "6967afe0134ea4af372f48e6aa375f310e537b55c6b1cf273ab6d1252c0cce93",
+        "last_reply": {
+          "contract_version": "0.3.0",
+          "call_id": "0ba548a1-dfe1-4763-a537-f22e8b44edcf",
+          "turn_id": "10000000-0000-0000-0000-000000000001",
+          "sequence": 1,
+          "state": "COLLECTING_NAME",
+          "action": "ASK",
+          "template_id": "ask_name",
+          "response_text": "Please give a fictional name starting with 'Demo ' for this request.",
+          "durable": true,
+          "trace": {
+            "safety_version": "synthetic-rules-0.3.0",
+            "prompt_version": "admin-proposal-0.3.0",
+            "validator_version": "template-guard-0.3.0",
+            "provider_id": "local-admin-parser-0.3.0",
+            "provider_called": true,
+            "safety_route": "ROUTINE",
+            "rule_ids": []
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "live name",
+    "schema": "DialogueCommit",
+    "valid": false,
+    "payload": {
+      "contract_version": "0.3.0",
+      "expected_revision": 0,
+      "generation_id": "bb287428-09b1-42cc-bd6c-9a338a79c9ff",
+      "turn": {
+        "turn_id": "10000000-0000-0000-0000-000000000001",
+        "sequence": 1,
+        "transcript": "appointment",
+        "language": "en",
+        "stt_ok": true
+      },
+      "requests": [
+        {
+          "request_id": "b5295511-3224-5380-b3c2-c520e452e752",
+          "intent": "APPOINTMENT",
+          "fields": {
+            "patient_name": "Actual Patient",
+            "callback_id": null,
+            "preferred_day": null
+          }
+        }
+      ],
+      "submit_request_id": null,
+      "caller_confirmed": false,
+      "status": "ACTIVE",
+      "escalation_locked": false,
+      "dialogue_state": {
+        "schema_version": "0.3.0",
+        "state": "COLLECTING_NAME",
+        "queue": ["b5295511-3224-5380-b3c2-c520e452e752"],
+        "active_request_id": "b5295511-3224-5380-b3c2-c520e452e752",
+        "completed_ids": [],
+        "shared_fields": {
+          "patient_name": null,
+          "callback_id": null,
+          "preferred_day": null
+        },
+        "handoff_requested": false,
+        "last_turn_id": "10000000-0000-0000-0000-000000000001",
+        "last_sequence": 1,
+        "input_hash": "6967afe0134ea4af372f48e6aa375f310e537b55c6b1cf273ab6d1252c0cce93",
+        "last_reply": {
+          "contract_version": "0.3.0",
+          "call_id": "0ba548a1-dfe1-4763-a537-f22e8b44edcf",
+          "turn_id": "10000000-0000-0000-0000-000000000001",
+          "sequence": 1,
+          "state": "COLLECTING_NAME",
+          "action": "ASK",
+          "template_id": "ask_name",
+          "response_text": "Please give a fictional name starting with 'Demo ' for this request.",
+          "durable": true,
+          "trace": {
+            "safety_version": "synthetic-rules-0.3.0",
+            "prompt_version": "admin-proposal-0.3.0",
+            "validator_version": "template-guard-0.3.0",
+            "provider_id": "local-admin-parser-0.3.0",
+            "provider_called": true,
+            "safety_route": "ROUTINE",
+            "rule_ids": []
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "unknown action",
+    "schema": "DialogueCommit",
+    "valid": false,
+    "payload": {
+      "contract_version": "0.3.0",
+      "expected_revision": 0,
+      "generation_id": "bb287428-09b1-42cc-bd6c-9a338a79c9ff",
+      "turn": {
+        "turn_id": "10000000-0000-0000-0000-000000000001",
+        "sequence": 1,
+        "transcript": "appointment",
+        "language": "en",
+        "stt_ok": true
+      },
+      "requests": [
+        {
+          "request_id": "b5295511-3224-5380-b3c2-c520e452e752",
+          "intent": "APPOINTMENT",
+          "fields": {
+            "patient_name": null,
+            "callback_id": null,
+            "preferred_day": null
+          }
+        }
+      ],
+      "submit_request_id": null,
+      "caller_confirmed": false,
+      "status": "ACTIVE",
+      "escalation_locked": false,
+      "dialogue_state": {
+        "schema_version": "0.3.0",
+        "state": "COLLECTING_NAME",
+        "queue": ["b5295511-3224-5380-b3c2-c520e452e752"],
+        "active_request_id": "b5295511-3224-5380-b3c2-c520e452e752",
+        "completed_ids": [],
+        "shared_fields": {
+          "patient_name": null,
+          "callback_id": null,
+          "preferred_day": null
+        },
+        "handoff_requested": false,
+        "last_turn_id": "10000000-0000-0000-0000-000000000001",
+        "last_sequence": 1,
+        "input_hash": "6967afe0134ea4af372f48e6aa375f310e537b55c6b1cf273ab6d1252c0cce93",
+        "last_reply": {
+          "contract_version": "0.3.0",
+          "call_id": "0ba548a1-dfe1-4763-a537-f22e8b44edcf",
+          "turn_id": "10000000-0000-0000-0000-000000000001",
+          "sequence": 1,
+          "state": "COLLECTING_NAME",
+          "action": "BOOKED",
+          "template_id": "ask_name",
+          "response_text": "Please give a fictional name starting with 'Demo ' for this request.",
+          "durable": true,
+          "trace": {
+            "safety_version": "synthetic-rules-0.3.0",
+            "prompt_version": "admin-proposal-0.3.0",
+            "validator_version": "template-guard-0.3.0",
+            "provider_id": "local-admin-parser-0.3.0",
+            "provider_called": true,
+            "safety_route": "ROUTINE",
+            "rule_ids": []
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "extra provider text",
+    "schema": "DialogueCommit",
+    "valid": false,
+    "payload": {
+      "contract_version": "0.3.0",
+      "expected_revision": 0,
+      "generation_id": "bb287428-09b1-42cc-bd6c-9a338a79c9ff",
+      "turn": {
+        "turn_id": "10000000-0000-0000-0000-000000000001",
+        "sequence": 1,
+        "transcript": "appointment",
+        "language": "en",
+        "stt_ok": true
+      },
+      "requests": [
+        {
+          "request_id": "b5295511-3224-5380-b3c2-c520e452e752",
+          "intent": "APPOINTMENT",
+          "fields": {
+            "patient_name": null,
+            "callback_id": null,
+            "preferred_day": null
+          }
+        }
+      ],
+      "submit_request_id": null,
+      "caller_confirmed": false,
+      "status": "ACTIVE",
+      "escalation_locked": false,
+      "dialogue_state": {
+        "schema_version": "0.3.0",
+        "state": "COLLECTING_NAME",
+        "queue": ["b5295511-3224-5380-b3c2-c520e452e752"],
+        "active_request_id": "b5295511-3224-5380-b3c2-c520e452e752",
+        "completed_ids": [],
+        "shared_fields": {
+          "patient_name": null,
+          "callback_id": null,
+          "preferred_day": null
+        },
+        "handoff_requested": false,
+        "last_turn_id": "10000000-0000-0000-0000-000000000001",
+        "last_sequence": 1,
+        "input_hash": "6967afe0134ea4af372f48e6aa375f310e537b55c6b1cf273ab6d1252c0cce93",
+        "last_reply": {
+          "contract_version": "0.3.0",
+          "call_id": "0ba548a1-dfe1-4763-a537-f22e8b44edcf",
+          "turn_id": "10000000-0000-0000-0000-000000000001",
+          "sequence": 1,
+          "state": "COLLECTING_NAME",
+          "action": "ASK",
+          "template_id": "ask_name",
+          "response_text": "Please give a fictional name starting with 'Demo ' for this request.",
+          "durable": true,
+          "trace": {
+            "safety_version": "synthetic-rules-0.3.0",
+            "prompt_version": "admin-proposal-0.3.0",
+            "validator_version": "template-guard-0.3.0",
+            "provider_id": "local-admin-parser-0.3.0",
+            "provider_called": true,
+            "safety_route": "ROUTINE",
+            "rule_ids": [],
+            "response_text": "Booked"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "too many turns",
+    "schema": "DialogueCommit",
+    "valid": false,
+    "payload": {
+      "contract_version": "0.3.0",
+      "expected_revision": 0,
+      "generation_id": "bb287428-09b1-42cc-bd6c-9a338a79c9ff",
+      "turn": {
+        "turn_id": "10000000-0000-0000-0000-000000000001",
+        "sequence": 101,
+        "transcript": "appointment",
+        "language": "en",
+        "stt_ok": true
+      },
+      "requests": [
+        {
+          "request_id": "b5295511-3224-5380-b3c2-c520e452e752",
+          "intent": "APPOINTMENT",
+          "fields": {
+            "patient_name": null,
+            "callback_id": null,
+            "preferred_day": null
+          }
+        }
+      ],
+      "submit_request_id": null,
+      "caller_confirmed": false,
+      "status": "ACTIVE",
+      "escalation_locked": false,
+      "dialogue_state": {
+        "schema_version": "0.3.0",
+        "state": "COLLECTING_NAME",
+        "queue": ["b5295511-3224-5380-b3c2-c520e452e752"],
+        "active_request_id": "b5295511-3224-5380-b3c2-c520e452e752",
+        "completed_ids": [],
+        "shared_fields": {
+          "patient_name": null,
+          "callback_id": null,
+          "preferred_day": null
+        },
+        "handoff_requested": false,
+        "last_turn_id": "10000000-0000-0000-0000-000000000001",
+        "last_sequence": 1,
+        "input_hash": "6967afe0134ea4af372f48e6aa375f310e537b55c6b1cf273ab6d1252c0cce93",
+        "last_reply": {
+          "contract_version": "0.3.0",
+          "call_id": "0ba548a1-dfe1-4763-a537-f22e8b44edcf",
+          "turn_id": "10000000-0000-0000-0000-000000000001",
+          "sequence": 1,
+          "state": "COLLECTING_NAME",
+          "action": "ASK",
+          "template_id": "ask_name",
+          "response_text": "Please give a fictional name starting with 'Demo ' for this request.",
+          "durable": true,
+          "trace": {
+            "safety_version": "synthetic-rules-0.3.0",
+            "prompt_version": "admin-proposal-0.3.0",
+            "validator_version": "template-guard-0.3.0",
+            "provider_id": "local-admin-parser-0.3.0",
+            "provider_called": true,
+            "safety_route": "ROUTINE",
+            "rule_ids": []
+          }
+        }
+      }
+    }
+  }
+]

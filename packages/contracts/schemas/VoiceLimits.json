@@ -1,0 +1,42 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "max_turns": {
+      "default": 100,
+      "maximum": 100,
+      "minimum": 1,
+      "title": "Max Turns",
+      "type": "integer"
+    },
+    "processing_timeout_seconds": {
+      "default": 30,
+      "maximum": 60,
+      "minimum": 5,
+      "title": "Processing Timeout Seconds",
+      "type": "integer"
+    },
+    "reconnect_grace_seconds": {
+      "default": 15,
+      "maximum": 60,
+      "minimum": 0,
+      "title": "Reconnect Grace Seconds",
+      "type": "integer"
+    },
+    "session_seconds": {
+      "default": 600,
+      "maximum": 1800,
+      "minimum": 60,
+      "title": "Session Seconds",
+      "type": "integer"
+    },
+    "silence_timeout_seconds": {
+      "default": 60,
+      "maximum": 300,
+      "minimum": 15,
+      "title": "Silence Timeout Seconds",
+      "type": "integer"
+    }
+  },
+  "title": "VoiceLimits",
+  "type": "object"
+}

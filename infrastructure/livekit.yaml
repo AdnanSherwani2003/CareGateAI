@@ -1,0 +1,8 @@
+# Public local-demo credentials only. All published ports remain on loopback.
+port: 7880
+keys:
+  devkey: secret
+webhook:
+  api_key: devkey
+  urls:
+    - http://api:3001/api/webhooks/livekit

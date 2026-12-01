@@ -1,0 +1,27 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "const": "0.5.0",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "event_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "title": "Event Id",
+      "type": "string"
+    },
+    "resume_token": {
+      "pattern": "^[A-Za-z0-9_-]{43}$",
+      "title": "Resume Token",
+      "type": "string"
+    }
+  },
+  "required": [
+    "contract_version",
+    "resume_token",
+    "event_id"
+  ],
+  "title": "VoiceSessionEnd",
+  "type": "object"
+}

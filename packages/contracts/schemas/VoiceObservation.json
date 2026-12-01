@@ -1,0 +1,174 @@
+{
+  "$defs": {
+    "VoiceTimings": {
+      "additionalProperties": false,
+      "properties": {
+        "first_audio_ready_ms": {
+          "anyOf": [
+            {
+              "maximum": 600000,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "First Audio Ready Ms"
+        },
+        "planning_ms": {
+          "anyOf": [
+            {
+              "maximum": 600000,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Planning Ms"
+        },
+        "stt_ms": {
+          "anyOf": [
+            {
+              "maximum": 600000,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stt Ms"
+        },
+        "tts_ms": {
+          "anyOf": [
+            {
+              "maximum": 600000,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tts Ms"
+        }
+      },
+      "title": "VoiceTimings",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "const": "0.5.0",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "event_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "title": "Event Id",
+      "type": "string"
+    },
+    "event_type": {
+      "enum": [
+        "FINAL_TRANSCRIPT",
+        "TURN_RESULT",
+        "INTERRUPTED",
+        "PROVIDER_ERROR",
+        "METRICS"
+      ],
+      "title": "Event Type",
+      "type": "string"
+    },
+    "generation_id": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "title": "Generation Id",
+      "type": "string"
+    },
+    "normalized_transcript": {
+      "anyOf": [
+        {
+          "maxLength": 2000,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Normalized Transcript"
+    },
+    "raw_transcript": {
+      "anyOf": [
+        {
+          "maxLength": 2000,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Raw Transcript"
+    },
+    "stt_model": {
+      "maxLength": 80,
+      "minLength": 1,
+      "title": "Stt Model",
+      "type": "string"
+    },
+    "timings": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/VoiceTimings"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "tts_model": {
+      "maxLength": 80,
+      "minLength": 1,
+      "title": "Tts Model",
+      "type": "string"
+    },
+    "turn_id": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Turn Id"
+    },
+    "worker_version": {
+      "const": "0.5.0",
+      "title": "Worker Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "contract_version",
+    "event_id",
+    "generation_id",
+    "turn_id",
+    "event_type",
+    "stt_model",
+    "tts_model",
+    "worker_version"
+  ],
+  "title": "VoiceObservation",
+  "type": "object"
+}

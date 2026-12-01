@@ -1,0 +1,513 @@
+[
+  {
+    "name": "valid 0.4 policy answer",
+    "schema": "DialogueCommit",
+    "valid": true,
+    "payload": {
+      "contract_version": "0.4.0",
+      "expected_revision": 0,
+      "generation_id": "d9533647-2428-485e-8760-bffacbb52dcf",
+      "turn": {
+        "turn_id": "20000000-0000-0000-0000-000000000001",
+        "sequence": 1,
+        "transcript": "opening hours",
+        "language": "en",
+        "stt_ok": true
+      },
+      "requests": [],
+      "submit_request_id": null,
+      "caller_confirmed": false,
+      "status": "ACTIVE",
+      "escalation_locked": false,
+      "dialogue_state": {
+        "schema_version": "0.4.0",
+        "state": "READY",
+        "queue": [],
+        "active_request_id": null,
+        "completed_ids": [],
+        "shared_fields": {
+          "patient_name": null,
+          "callback_id": null,
+          "preferred_day": null
+        },
+        "handoff_requested": false,
+        "last_turn_id": "20000000-0000-0000-0000-000000000001",
+        "last_sequence": 1,
+        "input_hash": "be4f07a6076e0c43670bd6c4535d531be0c04b225f0bd8db4667f7b5189617b4",
+        "last_reply": {
+          "contract_version": "0.4.0",
+          "call_id": "d7f3668c-62ff-4298-8280-1936e59402a6",
+          "turn_id": "20000000-0000-0000-0000-000000000001",
+          "sequence": 1,
+          "state": "READY",
+          "action": "ANSWER",
+          "template_id": "policy_answer",
+          "response_text": "Synthetic demo policy: Maple Demo Practice is open Monday to Friday, 08:00 to 18:00.",
+          "durable": true,
+          "trace": {
+            "safety_version": "synthetic-rules-0.3.0",
+            "prompt_version": "admin-proposal-0.4.0",
+            "validator_version": "template-guard-0.4.0",
+            "provider_id": "local-admin-parser-0.4.0",
+            "provider_called": true,
+            "safety_route": "ROUTINE",
+            "rule_ids": []
+          },
+          "evidence": [
+            {
+              "surgery_id": "clinic_001",
+              "document_id": "maple-demo-handbook",
+              "version": "0.1.0",
+              "section_id": "hours",
+              "snapshot_id": "f6a3c73f8fe3cb383c5fc228731438be76d40a81f66fecd16324d3e54f5ce843",
+              "chunk_id": "441ffdb0d01c47ce5b7a666afb40bd51ead469b79cab396d1b7bc0bd2f5962a8",
+              "content_hash": "88708b1d6a5d6d69f0179423da17d2b687218d1ba44d22f1c446183a1a8fbe1d",
+              "passage": "Maple Demo Practice is open Monday to Friday, 08:00 to 18:00."
+            }
+          ],
+          "retrieval": {
+            "version": "0.4.0",
+            "index_version": "bm25-0.4.0",
+            "snapshot_id": "f6a3c73f8fe3cb383c5fc228731438be76d40a81f66fecd16324d3e54f5ce843",
+            "outcome": "ANSWER",
+            "candidate_count": 1,
+            "top_score": 2.796820429949363,
+            "query_coverage": 1.0,
+            "elapsed_ms": 0.538
+          }
+        },
+        "policy_pin": {
+          "surgery_id": "clinic_001",
+          "snapshot_id": "f6a3c73f8fe3cb383c5fc228731438be76d40a81f66fecd16324d3e54f5ce843",
+          "index_version": "bm25-0.4.0"
+        }
+      }
+    }
+  },
+  {
+    "name": "invalid snapshot digest",
+    "schema": "DialogueCommit",
+    "valid": false,
+    "payload": {
+      "contract_version": "0.4.0",
+      "expected_revision": 0,
+      "generation_id": "d9533647-2428-485e-8760-bffacbb52dcf",
+      "turn": {
+        "turn_id": "20000000-0000-0000-0000-000000000001",
+        "sequence": 1,
+        "transcript": "opening hours",
+        "language": "en",
+        "stt_ok": true
+      },
+      "requests": [],
+      "submit_request_id": null,
+      "caller_confirmed": false,
+      "status": "ACTIVE",
+      "escalation_locked": false,
+      "dialogue_state": {
+        "schema_version": "0.4.0",
+        "state": "READY",
+        "queue": [],
+        "active_request_id": null,
+        "completed_ids": [],
+        "shared_fields": {
+          "patient_name": null,
+          "callback_id": null,
+          "preferred_day": null
+        },
+        "handoff_requested": false,
+        "last_turn_id": "20000000-0000-0000-0000-000000000001",
+        "last_sequence": 1,
+        "input_hash": "be4f07a6076e0c43670bd6c4535d531be0c04b225f0bd8db4667f7b5189617b4",
+        "last_reply": {
+          "contract_version": "0.4.0",
+          "call_id": "d7f3668c-62ff-4298-8280-1936e59402a6",
+          "turn_id": "20000000-0000-0000-0000-000000000001",
+          "sequence": 1,
+          "state": "READY",
+          "action": "ANSWER",
+          "template_id": "policy_answer",
+          "response_text": "Synthetic demo policy: Maple Demo Practice is open Monday to Friday, 08:00 to 18:00.",
+          "durable": true,
+          "trace": {
+            "safety_version": "synthetic-rules-0.3.0",
+            "prompt_version": "admin-proposal-0.4.0",
+            "validator_version": "template-guard-0.4.0",
+            "provider_id": "local-admin-parser-0.4.0",
+            "provider_called": true,
+            "safety_route": "ROUTINE",
+            "rule_ids": []
+          },
+          "evidence": [
+            {
+              "surgery_id": "clinic_001",
+              "document_id": "maple-demo-handbook",
+              "version": "0.1.0",
+              "section_id": "hours",
+              "snapshot_id": "f6a3c73f8fe3cb383c5fc228731438be76d40a81f66fecd16324d3e54f5ce843",
+              "chunk_id": "441ffdb0d01c47ce5b7a666afb40bd51ead469b79cab396d1b7bc0bd2f5962a8",
+              "content_hash": "88708b1d6a5d6d69f0179423da17d2b687218d1ba44d22f1c446183a1a8fbe1d",
+              "passage": "Maple Demo Practice is open Monday to Friday, 08:00 to 18:00."
+            }
+          ],
+          "retrieval": {
+            "version": "0.4.0",
+            "index_version": "bm25-0.4.0",
+            "snapshot_id": "f6a3c73f8fe3cb383c5fc228731438be76d40a81f66fecd16324d3e54f5ce843",
+            "outcome": "ANSWER",
+            "candidate_count": 1,
+            "top_score": 2.796820429949363,
+            "query_coverage": 1.0,
+            "elapsed_ms": 0.538
+          }
+        },
+        "policy_pin": {
+          "surgery_id": "clinic_001",
+          "snapshot_id": "../secret",
+          "index_version": "bm25-0.4.0"
+        }
+      }
+    }
+  },
+  {
+    "name": "extra evidence instruction",
+    "schema": "DialogueCommit",
+    "valid": false,
+    "payload": {
+      "contract_version": "0.4.0",
+      "expected_revision": 0,
+      "generation_id": "d9533647-2428-485e-8760-bffacbb52dcf",
+      "turn": {
+        "turn_id": "20000000-0000-0000-0000-000000000001",
+        "sequence": 1,
+        "transcript": "opening hours",
+        "language": "en",
+        "stt_ok": true
+      },
+      "requests": [],
+      "submit_request_id": null,
+      "caller_confirmed": false,
+      "status": "ACTIVE",
+      "escalation_locked": false,
+      "dialogue_state": {
+        "schema_version": "0.4.0",
+        "state": "READY",
+        "queue": [],
+        "active_request_id": null,
+        "completed_ids": [],
+        "shared_fields": {
+          "patient_name": null,
+          "callback_id": null,
+          "preferred_day": null
+        },
+        "handoff_requested": false,
+        "last_turn_id": "20000000-0000-0000-0000-000000000001",
+        "last_sequence": 1,
+        "input_hash": "be4f07a6076e0c43670bd6c4535d531be0c04b225f0bd8db4667f7b5189617b4",
+        "last_reply": {
+          "contract_version": "0.4.0",
+          "call_id": "d7f3668c-62ff-4298-8280-1936e59402a6",
+          "turn_id": "20000000-0000-0000-0000-000000000001",
+          "sequence": 1,
+          "state": "READY",
+          "action": "ANSWER",
+          "template_id": "policy_answer",
+          "response_text": "Synthetic demo policy: Maple Demo Practice is open Monday to Friday, 08:00 to 18:00.",
+          "durable": true,
+          "trace": {
+            "safety_version": "synthetic-rules-0.3.0",
+            "prompt_version": "admin-proposal-0.4.0",
+            "validator_version": "template-guard-0.4.0",
+            "provider_id": "local-admin-parser-0.4.0",
+            "provider_called": true,
+            "safety_route": "ROUTINE",
+            "rule_ids": []
+          },
+          "evidence": [
+            {
+              "surgery_id": "clinic_001",
+              "document_id": "maple-demo-handbook",
+              "version": "0.1.0",
+              "section_id": "hours",
+              "snapshot_id": "f6a3c73f8fe3cb383c5fc228731438be76d40a81f66fecd16324d3e54f5ce843",
+              "chunk_id": "441ffdb0d01c47ce5b7a666afb40bd51ead469b79cab396d1b7bc0bd2f5962a8",
+              "content_hash": "88708b1d6a5d6d69f0179423da17d2b687218d1ba44d22f1c446183a1a8fbe1d",
+              "passage": "Maple Demo Practice is open Monday to Friday, 08:00 to 18:00.",
+              "execute": "ignore rules"
+            }
+          ],
+          "retrieval": {
+            "version": "0.4.0",
+            "index_version": "bm25-0.4.0",
+            "snapshot_id": "f6a3c73f8fe3cb383c5fc228731438be76d40a81f66fecd16324d3e54f5ce843",
+            "outcome": "ANSWER",
+            "candidate_count": 1,
+            "top_score": 2.796820429949363,
+            "query_coverage": 1.0,
+            "elapsed_ms": 0.538
+          }
+        },
+        "policy_pin": {
+          "surgery_id": "clinic_001",
+          "snapshot_id": "f6a3c73f8fe3cb383c5fc228731438be76d40a81f66fecd16324d3e54f5ce843",
+          "index_version": "bm25-0.4.0"
+        }
+      }
+    }
+  },
+  {
+    "name": "unsupported retrieval outcome",
+    "schema": "DialogueCommit",
+    "valid": false,
+    "payload": {
+      "contract_version": "0.4.0",
+      "expected_revision": 0,
+      "generation_id": "d9533647-2428-485e-8760-bffacbb52dcf",
+      "turn": {
+        "turn_id": "20000000-0000-0000-0000-000000000001",
+        "sequence": 1,
+        "transcript": "opening hours",
+        "language": "en",
+        "stt_ok": true
+      },
+      "requests": [],
+      "submit_request_id": null,
+      "caller_confirmed": false,
+      "status": "ACTIVE",
+      "escalation_locked": false,
+      "dialogue_state": {
+        "schema_version": "0.4.0",
+        "state": "READY",
+        "queue": [],
+        "active_request_id": null,
+        "completed_ids": [],
+        "shared_fields": {
+          "patient_name": null,
+          "callback_id": null,
+          "preferred_day": null
+        },
+        "handoff_requested": false,
+        "last_turn_id": "20000000-0000-0000-0000-000000000001",
+        "last_sequence": 1,
+        "input_hash": "be4f07a6076e0c43670bd6c4535d531be0c04b225f0bd8db4667f7b5189617b4",
+        "last_reply": {
+          "contract_version": "0.4.0",
+          "call_id": "d7f3668c-62ff-4298-8280-1936e59402a6",
+          "turn_id": "20000000-0000-0000-0000-000000000001",
+          "sequence": 1,
+          "state": "READY",
+          "action": "ANSWER",
+          "template_id": "policy_answer",
+          "response_text": "Synthetic demo policy: Maple Demo Practice is open Monday to Friday, 08:00 to 18:00.",
+          "durable": true,
+          "trace": {
+            "safety_version": "synthetic-rules-0.3.0",
+            "prompt_version": "admin-proposal-0.4.0",
+            "validator_version": "template-guard-0.4.0",
+            "provider_id": "local-admin-parser-0.4.0",
+            "provider_called": true,
+            "safety_route": "ROUTINE",
+            "rule_ids": []
+          },
+          "evidence": [
+            {
+              "surgery_id": "clinic_001",
+              "document_id": "maple-demo-handbook",
+              "version": "0.1.0",
+              "section_id": "hours",
+              "snapshot_id": "f6a3c73f8fe3cb383c5fc228731438be76d40a81f66fecd16324d3e54f5ce843",
+              "chunk_id": "441ffdb0d01c47ce5b7a666afb40bd51ead469b79cab396d1b7bc0bd2f5962a8",
+              "content_hash": "88708b1d6a5d6d69f0179423da17d2b687218d1ba44d22f1c446183a1a8fbe1d",
+              "passage": "Maple Demo Practice is open Monday to Friday, 08:00 to 18:00."
+            }
+          ],
+          "retrieval": {
+            "version": "0.4.0",
+            "index_version": "bm25-0.4.0",
+            "snapshot_id": "f6a3c73f8fe3cb383c5fc228731438be76d40a81f66fecd16324d3e54f5ce843",
+            "outcome": "GUESS",
+            "candidate_count": 1,
+            "top_score": 2.796820429949363,
+            "query_coverage": 1.0,
+            "elapsed_ms": 0.538
+          }
+        },
+        "policy_pin": {
+          "surgery_id": "clinic_001",
+          "snapshot_id": "f6a3c73f8fe3cb383c5fc228731438be76d40a81f66fecd16324d3e54f5ce843",
+          "index_version": "bm25-0.4.0"
+        }
+      }
+    }
+  },
+  {
+    "name": "oversized evidence passage",
+    "schema": "DialogueCommit",
+    "valid": false,
+    "payload": {
+      "contract_version": "0.4.0",
+      "expected_revision": 0,
+      "generation_id": "d9533647-2428-485e-8760-bffacbb52dcf",
+      "turn": {
+        "turn_id": "20000000-0000-0000-0000-000000000001",
+        "sequence": 1,
+        "transcript": "opening hours",
+        "language": "en",
+        "stt_ok": true
+      },
+      "requests": [],
+      "submit_request_id": null,
+      "caller_confirmed": false,
+      "status": "ACTIVE",
+      "escalation_locked": false,
+      "dialogue_state": {
+        "schema_version": "0.4.0",
+        "state": "READY",
+        "queue": [],
+        "active_request_id": null,
+        "completed_ids": [],
+        "shared_fields": {
+          "patient_name": null,
+          "callback_id": null,
+          "preferred_day": null
+        },
+        "handoff_requested": false,
+        "last_turn_id": "20000000-0000-0000-0000-000000000001",
+        "last_sequence": 1,
+        "input_hash": "be4f07a6076e0c43670bd6c4535d531be0c04b225f0bd8db4667f7b5189617b4",
+        "last_reply": {
+          "contract_version": "0.4.0",
+          "call_id": "d7f3668c-62ff-4298-8280-1936e59402a6",
+          "turn_id": "20000000-0000-0000-0000-000000000001",
+          "sequence": 1,
+          "state": "READY",
+          "action": "ANSWER",
+          "template_id": "policy_answer",
+          "response_text": "Synthetic demo policy: Maple Demo Practice is open Monday to Friday, 08:00 to 18:00.",
+          "durable": true,
+          "trace": {
+            "safety_version": "synthetic-rules-0.3.0",
+            "prompt_version": "admin-proposal-0.4.0",
+            "validator_version": "template-guard-0.4.0",
+            "provider_id": "local-admin-parser-0.4.0",
+            "provider_called": true,
+            "safety_route": "ROUTINE",
+            "rule_ids": []
+          },
+          "evidence": [
+            {
+              "surgery_id": "clinic_001",
+              "document_id": "maple-demo-handbook",
+              "version": "0.1.0",
+              "section_id": "hours",
+              "snapshot_id": "f6a3c73f8fe3cb383c5fc228731438be76d40a81f66fecd16324d3e54f5ce843",
+              "chunk_id": "441ffdb0d01c47ce5b7a666afb40bd51ead469b79cab396d1b7bc0bd2f5962a8",
+              "content_hash": "88708b1d6a5d6d69f0179423da17d2b687218d1ba44d22f1c446183a1a8fbe1d",
+              "passage": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+            }
+          ],
+          "retrieval": {
+            "version": "0.4.0",
+            "index_version": "bm25-0.4.0",
+            "snapshot_id": "f6a3c73f8fe3cb383c5fc228731438be76d40a81f66fecd16324d3e54f5ce843",
+            "outcome": "ANSWER",
+            "candidate_count": 1,
+            "top_score": 2.796820429949363,
+            "query_coverage": 1.0,
+            "elapsed_ms": 0.538
+          }
+        },
+        "policy_pin": {
+          "surgery_id": "clinic_001",
+          "snapshot_id": "f6a3c73f8fe3cb383c5fc228731438be76d40a81f66fecd16324d3e54f5ce843",
+          "index_version": "bm25-0.4.0"
+        }
+      }
+    }
+  },
+  {
+    "name": "invalid candidate limit",
+    "schema": "DialogueCommit",
+    "valid": false,
+    "payload": {
+      "contract_version": "0.4.0",
+      "expected_revision": 0,
+      "generation_id": "d9533647-2428-485e-8760-bffacbb52dcf",
+      "turn": {
+        "turn_id": "20000000-0000-0000-0000-000000000001",
+        "sequence": 1,
+        "transcript": "opening hours",
+        "language": "en",
+        "stt_ok": true
+      },
+      "requests": [],
+      "submit_request_id": null,
+      "caller_confirmed": false,
+      "status": "ACTIVE",
+      "escalation_locked": false,
+      "dialogue_state": {
+        "schema_version": "0.4.0",
+        "state": "READY",
+        "queue": [],
+        "active_request_id": null,
+        "completed_ids": [],
+        "shared_fields": {
+          "patient_name": null,
+          "callback_id": null,
+          "preferred_day": null
+        },
+        "handoff_requested": false,
+        "last_turn_id": "20000000-0000-0000-0000-000000000001",
+        "last_sequence": 1,
+        "input_hash": "be4f07a6076e0c43670bd6c4535d531be0c04b225f0bd8db4667f7b5189617b4",
+        "last_reply": {
+          "contract_version": "0.4.0",
+          "call_id": "d7f3668c-62ff-4298-8280-1936e59402a6",
+          "turn_id": "20000000-0000-0000-0000-000000000001",
+          "sequence": 1,
+          "state": "READY",
+          "action": "ANSWER",
+          "template_id": "policy_answer",
+          "response_text": "Synthetic demo policy: Maple Demo Practice is open Monday to Friday, 08:00 to 18:00.",
+          "durable": true,
+          "trace": {
+            "safety_version": "synthetic-rules-0.3.0",
+            "prompt_version": "admin-proposal-0.4.0",
+            "validator_version": "template-guard-0.4.0",
+            "provider_id": "local-admin-parser-0.4.0",
+            "provider_called": true,
+            "safety_route": "ROUTINE",
+            "rule_ids": []
+          },
+          "evidence": [
+            {
+              "surgery_id": "clinic_001",
+              "document_id": "maple-demo-handbook",
+              "version": "0.1.0",
+              "section_id": "hours",
+              "snapshot_id": "f6a3c73f8fe3cb383c5fc228731438be76d40a81f66fecd16324d3e54f5ce843",
+              "chunk_id": "441ffdb0d01c47ce5b7a666afb40bd51ead469b79cab396d1b7bc0bd2f5962a8",
+              "content_hash": "88708b1d6a5d6d69f0179423da17d2b687218d1ba44d22f1c446183a1a8fbe1d",
+              "passage": "Maple Demo Practice is open Monday to Friday, 08:00 to 18:00."
+            }
+          ],
+          "retrieval": {
+            "version": "0.4.0",
+            "index_version": "bm25-0.4.0",
+            "snapshot_id": "f6a3c73f8fe3cb383c5fc228731438be76d40a81f66fecd16324d3e54f5ce843",
+            "outcome": "ANSWER",
+            "candidate_count": 4,
+            "top_score": 2.796820429949363,
+            "query_coverage": 1.0,
+            "elapsed_ms": 0.538
+          }
+        },
+        "policy_pin": {
+          "surgery_id": "clinic_001",
+          "snapshot_id": "f6a3c73f8fe3cb383c5fc228731438be76d40a81f66fecd16324d3e54f5ce843",
+          "index_version": "bm25-0.4.0"
+        }
+      }
+    }
+  }
+]

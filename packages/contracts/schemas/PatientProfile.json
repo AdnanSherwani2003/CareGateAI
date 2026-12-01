@@ -1,0 +1,157 @@
+{
+  "$defs": {
+    "PatientAppointment": {
+      "additionalProperties": false,
+      "properties": {
+        "appointment_id": {
+          "maxLength": 32,
+          "title": "Appointment Id",
+          "type": "string"
+        },
+        "date": {
+          "title": "Date",
+          "type": "string"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 160,
+          "title": "Reason",
+          "type": "string"
+        },
+        "status": {
+          "title": "Status",
+          "type": "string"
+        },
+        "time": {
+          "title": "Time",
+          "type": "string"
+        }
+      },
+      "required": [
+        "appointment_id",
+        "kind",
+        "date",
+        "time",
+        "reason",
+        "status"
+      ],
+      "title": "PatientAppointment",
+      "type": "object"
+    },
+    "PrescriptionHistory": {
+      "additionalProperties": false,
+      "properties": {
+        "historical_directions": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Historical Directions",
+          "type": "string"
+        },
+        "medication_label": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Medication Label",
+          "type": "string"
+        },
+        "prescription_id": {
+          "maxLength": 32,
+          "title": "Prescription Id",
+          "type": "string"
+        },
+        "recorded_on": {
+          "title": "Recorded On",
+          "type": "string"
+        }
+      },
+      "required": [
+        "prescription_id",
+        "medication_label",
+        "historical_directions",
+        "recorded_on"
+      ],
+      "title": "PrescriptionHistory",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "allergies": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 10,
+      "title": "Allergies",
+      "type": "array"
+    },
+    "appointments": {
+      "items": {
+        "$ref": "#/$defs/PatientAppointment"
+      },
+      "maxItems": 10,
+      "title": "Appointments",
+      "type": "array"
+    },
+    "callback_id": {
+      "title": "Callback Id",
+      "type": "string"
+    },
+    "date_of_birth": {
+      "title": "Date Of Birth",
+      "type": "string"
+    },
+    "full_name": {
+      "maxLength": 80,
+      "minLength": 6,
+      "title": "Full Name",
+      "type": "string"
+    },
+    "medical_history": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 10,
+      "title": "Medical History",
+      "type": "array"
+    },
+    "patient_id": {
+      "pattern": "^DEMO-P[A-Z0-9]{4,24}$",
+      "title": "Patient Id",
+      "type": "string"
+    },
+    "prescriptions": {
+      "items": {
+        "$ref": "#/$defs/PrescriptionHistory"
+      },
+      "maxItems": 5,
+      "title": "Prescriptions",
+      "type": "array"
+    },
+    "surgery_id": {
+      "pattern": "^clinic_[0-9]{3}$",
+      "title": "Surgery Id",
+      "type": "string"
+    },
+    "synthetic_only": {
+      "const": true,
+      "title": "Synthetic Only",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "surgery_id",
+    "synthetic_only",
+    "patient_id",
+    "full_name",
+    "date_of_birth",
+    "callback_id",
+    "medical_history",
+    "allergies",
+    "appointments",
+    "prescriptions"
+  ],
+  "title": "PatientProfile",
+  "type": "object"
+}
